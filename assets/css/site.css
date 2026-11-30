@@ -345,11 +345,12 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
 
 /* Cibles tactiles : les petits liens gagnent une zone de toucher d'au moins 24 px de haut (WCAG 2.5.8),
    sans changer la mise en page (la marge négative compense le rembourrage) */
-.nav-menu nav a, .ct-infos a, .ct-pied a, .pied-legal a, .hero-reperes a, .nav-nom, .nav-liens a {
+.nav-menu nav a, .ct-infos a, .ct-pied a, .pied-legal a, .hero-reperes a, .nav-liens a {
   display: inline-block;
   padding-block: 6px;
   margin-block: -6px;
 }
+.nav-nom { padding-block: 6px; margin-block: -6px; } /* sans « display » : il reste masqué sur le hero (ordinateur) */
 .nav-menu nav { gap: 18px; }
 .nav-menu nav a { padding-block: 8px; margin-block: -8px; }
 .nav-nom::after, .nav-liens a::after, .nav-menu nav a::after, .ct-infos a::after, .ct-pied a::after,
