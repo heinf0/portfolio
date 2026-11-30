@@ -1,26 +1,27 @@
 # Portfolio de Yoan Guillemot
 
-Portfolio de Yoan Guillemot, étudiant en web design à Digital Campus Paris, mis en page comme un magazine : maquettes UX/UI, affiches, photographie, le média (hein)fo, la chaîne reCUL, le beatmaking et trois concepts de sites.
+Portfolio de Yoan Guillemot, étudiant en web design à Digital Campus Paris, disponible en alternance et pour des projets : maquettes fonctionnelles de sites, UX UI, identité visuelle, affiches, photographie, le média (hein)fo, la chaîne reCUL et le beatmaking.
 
 En ligne : https://yoanguillemot.fr/
 
 ## Structure
 
 ```
-index.html                      le magazine, page unique avec données structurées JSON-LD
+index.html                      accueil : hero, liste des 14 projets, à propos, contact
+projets/                        une page par projet
 mentions-legales.html           mentions légales
 politique-confidentialite.html  politique de confidentialité (RGPD)
 404.html                        page d'erreur servie par GitHub Pages
-assets/css/                     mag.css (magazine), pages.css (pages annexes)
-assets/js/mag.js                ouverture et fermeture du magazine, sommaire, vidéos, agrandissement
+assets/css/                     site.css (commun), puis un fichier par section
+assets/js/                      scripts natifs : navigation, apparitions, vidéos, copie de l'adresse
 assets/img/                     visuels AVIF avec repli JPEG ou PNG
-assets/video/                   présentations vidéo des concepts
-assets/fonts/                   polices auto hébergées
+assets/video/                   présentations vidéo des concepts de sites
+assets/fonts/                   Archivo, auto hébergée
 assets/docs/                    CV et dossier de stratégie reCUL
 sitemap.xml, robots.txt, CNAME
 ```
 
-Ce dépôt contient la version publiée, générée à partir des sources de travail. Aucune dépendance, aucun cookie, aucun service tiers chargé.
+HTML, CSS et JavaScript sans bibliothèque. Ce dépôt contient la version publiée, générée à partir des sources de travail. Aucune dépendance, aucun cookie, aucun service tiers chargé.
 
 ## Lancer en local
 
@@ -32,7 +33,7 @@ Puis ouvrir http://localhost:8000.
 
 ## Sécurité
 
-Chaque page déclare une Content Security Policy stricte (ressources du site uniquement, Trusted Types, aucune connexion sortante) et une politique de referrer. GitHub Pages sert le site en HTTPS. Les images publiées ne contiennent ni métadonnées EXIF ni géolocalisation.
+Chaque page déclare une Content Security Policy stricte (ressources du site uniquement, Trusted Types, aucune connexion sortante), et les pages de contenu une politique de referrer. GitHub Pages sert le site en HTTPS. Les images publiées ne contiennent ni informations d'appareil photo ni géolocalisation.
 
 ## Droits
 

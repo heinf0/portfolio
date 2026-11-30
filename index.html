@@ -1,836 +1,359 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yoan Guillemot, web design et direction artistique · Portfolio N°01</title>
-<meta name="description" content="Portfolio de Yoan Guillemot, étudiant en web design à Digital Campus Paris, présenté comme un magazine : concepts de sites et d'applications, identité visuelle, affiches, photo, le média (hein)fo et du beatmaking. Disponible pour un stage ou une alternance.">
-<meta name="author" content="Yoan Guillemot">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://yoanguillemot.fr/">
-<meta name="theme-color" content="#0b0a0a">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=mww4sfkb">
-<link rel="stylesheet" href="assets/css/mag.css?v=mwywclgy">
-<script src="assets/js/mag.js?v=mwywclgy" defer></script>
-<meta property="og:type" content="profile">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="Yoan Guillemot, portfolio">
-<meta property="og:title" content="Yoan Guillemot, web design et direction artistique · Portfolio N°01">
-<meta property="og:description" content="Portfolio de Yoan Guillemot, étudiant en web design à Digital Campus Paris, présenté comme un magazine : sites, identité visuelle, affiches, photo, le média (hein)fo et du beatmaking. Disponible pour un stage ou une alternance.">
-<meta property="og:url" content="https://yoanguillemot.fr/">
-<meta property="og:image" content="https://yoanguillemot.fr/assets/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portrait de Yoan Guillemot, capuche et doudoune noire devant un mur de parpaings, son nom en grandes capitales en bas de l'image.">
-<meta property="profile:first_name" content="Yoan">
-<meta property="profile:last_name" content="Guillemot">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Yoan Guillemot, web design et direction artistique · Portfolio N°01">
-<meta name="twitter:description" content="Portfolio de Yoan Guillemot, étudiant en web design à Digital Campus Paris, présenté comme un magazine : sites, identité visuelle, affiches, photo, le média (hein)fo et du beatmaking. Disponible pour un stage ou une alternance.">
-<meta name="twitter:image" content="https://yoanguillemot.fr/assets/img/og.jpg">
-<script type="application/ld+json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Yoan Guillemot · Web design, alternance et projets</title>
+  <meta name="description" content="Yoan Guillemot, étudiant en web design : sites, identités visuelles, affiches et contenus. Disponible en alternance dès maintenant et pour vos projets.">
+  <meta name="author" content="Yoan Guillemot">
+  <link rel="canonical" href="https://yoanguillemot.fr/">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Yoan Guillemot">
+  <meta property="og:title" content="Yoan Guillemot · Web design, alternance et projets">
+  <meta property="og:description" content="Étudiant en web design : sites, identités visuelles, affiches et contenus. Disponible en alternance dès maintenant et pour vos projets.">
+  <meta property="og:url" content="https://yoanguillemot.fr/">
+  <meta property="og:image" content="https://yoanguillemot.fr/assets/img/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yoan Guillemot écrit en très grand, en blanc sur fond noir, avec la mention Web design, alternance et projets.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=16">
+  <link rel="stylesheet" href="assets/css/projets.css?v=16">
+  <link rel="stylesheet" href="assets/css/apropos.css?v=16">
+  <link rel="stylesheet" href="assets/css/contact.css?v=16">
+  <script src="assets/js/projets.js?v=16" defer></script>
+  <script src="assets/js/nav.js?v=16" defer></script>
+  <script src="assets/js/contact.js?v=16" defer></script>
+  <script src="assets/js/revele.js?v=16" defer></script>
+  <script src="assets/js/age.js?v=17" defer></script>
+  <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "WebSite",
-   "@id": "https://yoanguillemot.fr/#website",
-   "url": "https://yoanguillemot.fr/",
-   "name": "Yoan Guillemot, portfolio",
-   "inLanguage": "fr-FR",
-   "publisher": {
-    "@id": "https://yoanguillemot.fr/#yoan"
-   }
-  },
-  {
-   "@type": "Person",
-   "@id": "https://yoanguillemot.fr/#yoan",
-   "name": "Yoan Guillemot",
-   "url": "https://yoanguillemot.fr/",
-   "jobTitle": "Étudiant en web design",
-   "email": "mailto:yoangui809@gmail.com",
-   "image": "https://yoanguillemot.fr/assets/img/og.jpg",
-   "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Digital Campus Paris"
-   },
-   "affiliation": {
-    "@type": "Organization",
-    "name": "Digital Campus Paris"
-   },
-   "sameAs": [
-    "https://www.instagram.com/jaya7prod/",
-    "https://www.youtube.com/@hein.f0",
-    "https://www.youtube.com/@jaya27z"
-   ],
-   "knowsAbout": [
-    "Web design",
-    "UX UI",
-    "Direction artistique",
-    "Identité visuelle",
-    "Affiche",
-    "Figma"
-   ]
-  },
-  {
-   "@type": "CollectionPage",
-   "@id": "https://yoanguillemot.fr/#projets",
-   "url": "https://yoanguillemot.fr/",
-   "name": "Projets de Yoan Guillemot",
-   "inLanguage": "fr-FR",
-   "isPartOf": {
-    "@id": "https://yoanguillemot.fr/#website"
-   },
-   "author": {
-    "@id": "https://yoanguillemot.fr/#yoan"
-   },
-   "mainEntity": {
-    "@type": "ItemList",
-    "itemListElement": [
-     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "All Nailzz On Me",
-      "url": "https://yoanguillemot.fr/#all-nailzz"
-     },
-     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Pluie Studio",
-      "url": "https://yoanguillemot.fr/#pluie-studio"
-     },
-     {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Mr Barber",
-      "url": "https://yoanguillemot.fr/#mr-barber"
-     },
-     {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "Happy End",
-      "url": "https://yoanguillemot.fr/#happy-end"
-     },
-     {
-      "@type": "ListItem",
-      "position": 5,
-      "name": "Nike",
-      "url": "https://yoanguillemot.fr/#nike"
-     },
-     {
-      "@type": "ListItem",
-      "position": 6,
-      "name": "Noise.",
-      "url": "https://yoanguillemot.fr/#noise"
-     },
-     {
-      "@type": "ListItem",
-      "position": 7,
-      "name": "App de running",
-      "url": "https://yoanguillemot.fr/#running"
-     },
-     {
-      "@type": "ListItem",
-      "position": 8,
-      "name": "D'un nom à un logo",
-      "url": "https://yoanguillemot.fr/#identite"
-     },
-     {
-      "@type": "ListItem",
-      "position": 9,
-      "name": "Affiches",
-      "url": "https://yoanguillemot.fr/#concerts"
-     },
-     {
-      "@type": "ListItem",
-      "position": 10,
-      "name": "3x1000",
-      "url": "https://yoanguillemot.fr/#x3000"
-     },
-     {
-      "@type": "ListItem",
-      "position": 11,
-      "name": "Orchidaceae, David et Picasso",
-      "url": "https://yoanguillemot.fr/#expositions"
-     },
-     {
-      "@type": "ListItem",
-      "position": 12,
-      "name": "(hein)fo",
-      "url": "https://yoanguillemot.fr/#heinfo"
-     },
-     {
-      "@type": "ListItem",
-      "position": 13,
-      "name": "reCUL",
-      "url": "https://yoanguillemot.fr/#recul"
-     },
-     {
-      "@type": "ListItem",
-      "position": 14,
-      "name": "Prod. Jaya, beatmaking",
-      "url": "https://yoanguillemot.fr/#beatmaking"
-     }
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yoan Guillemot",
+    "url": "https://yoanguillemot.fr/",
+    "image": "https://yoanguillemot.fr/assets/img/partage.jpg",
+    "jobTitle": "Étudiant en web design",
+    "description": "Étudiant en web design, disponible en alternance et pour des projets : sites, identités visuelles, affiches et contenus.",
+    "email": "mailto:yoangui809@gmail.com",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Digital Campus Paris"
+    },
+    "knowsAbout": [
+      "Web design",
+      "UI/UX",
+      "Figma",
+      "Identité visuelle",
+      "Direction artistique",
+      "Intégration HTML et CSS"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/yoan-guillemot/",
+      "https://www.instagram.com/jaya7prod/"
     ]
-   }
   }
- ]
-}
-</script>
+  </script>
 </head>
 <body>
-<div class="halo" aria-hidden="true"><i class="on"></i><i></i></div>
-<a class="skip" href="#sommaire">Aller au sommaire</a>
+  <a class="evitement" href="#haut">Aller au contenu</a>
+  <header class="nav">
+    <a class="nav-nom" href="#haut">Yoan Guillemot</a>
+    <nav class="nav-liens" aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cv" href="assets/docs/cv-yoan-guillemot.pdf" download>CV ↓</a>
+    </nav>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu">
+        <a href="#projets">Projets</a>
+        <a href="#a-propos">À propos</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv" href="assets/docs/cv-yoan-guillemot.pdf" download>CV ↓</a>
+      </nav>
+    </details>
+  </header>
 
-<header class="bar">
-  <a class="brand" href="#couverture"><b>Yoan Guillemot</b><span>&nbsp;/ Portfolio N°01</span></a>
-  <nav aria-label="Magazine">
-    <a href="#sommaire">Sommaire</a>
-    <a href="#quatrieme">Contact</a>
-    <span class="folio-now" aria-hidden="true">Couv.</span>
-  </nav>
-</header>
+  <main id="haut">
+    <section class="hero" aria-labelledby="titre">
+      <!-- Fond noir uni ; une photo plein cadre pourra s'y poser plus tard -->
+      <div class="hero-fond" aria-hidden="true"></div>
 
-<button class="suite" type="button" aria-label="Continuer la lecture">
-  <span class="suite-mot" aria-hidden="true">Défiler</span>
-  <span class="suite-piste" aria-hidden="true"><i></i></span>
-  <svg class="suite-fleche" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0v12M1 8l5 5 5-5"/></svg>
-</button>
+      <h1 id="titre" class="hero-titre" aria-label="Yoan Guillemot">
+        <span class="ligne ligne-prenom"><span>Yoan</span></span>
+        <span class="ligne ligne-nom"><span>Guillemot</span></span>
+      </h1>
 
-<main id="contenu">
+      <div class="hero-contenu">
+        <div class="hero-infos">
+          <p class="mention">Web Design</p>
+          <p class="petit">Étudiant en web design, disponible <span class="mobile">dès maintenant </span>en alternance et pour vos projets.</p>
+          <p class="mention ordi">Alternance · Projets · dès maintenant</p>
+        </div>
+        <div class="hero-actions">
+          <a class="bouton bouton-plein" href="#projets">Voir les projets</a>
+          <a class="bouton bouton-contour" href="assets/docs/cv-yoan-guillemot.pdf" download>Télécharger mon CV</a>
+        </div>
+      </div>
 
-<section class="s cover book ouvrir" id="couverture" data-halo="#4a443d #4a443d" data-halo-verso="#7a2418 #6d625a" data-folio="Couv." data-etat="avant" aria-label="Couverture">
-  <span class="snap a" aria-hidden="true"></span>
-  <span class="snap b" id="sommaire" aria-hidden="true"></span>
-  <div class="stage">
-    <div class="sheet">
-      <div class="sp">
-        <div class="pg p-front recto">
-          <div class="mast">
-            <p class="top"><span>N°01 / Hiver 2026</span><span>Paris</span><span>Gratuit</span></p>
-            <h1 class="d"><span class="first">Yoan</span><span>Guillemot</span><span class="vh">, web design et direction artistique</span></h1>
+      <p class="hero-reperes"><span>14 projets</span><span class="ordi">Sites · UI · Identité · Affiches · Médias</span><span class="mobile" aria-hidden="true">·</span><a href="#projets">Défiler ↓</a></p>
+    </section>
+
+    <section class="projets" id="projets" aria-labelledby="t-projets">
+      <header class="projets-tete">
+        <h2 id="t-projets" data-revele="titre"><span class="masque"><span>Projets</span></span></h2>
+        <p class="intro">Quatorze projets, de l'interface au son. Chaque projet ouvre sa page&nbsp;: la démarche, étape par étape, et les visuels.</p>
+      </header>
+
+      <div class="chapitre">
+        <div class="categorie">
+          <h3>Maquettes fonctionnelles <span class="nombre">(3)</span></h3>
+          <p class="note">Concepts non officiels de sites, montrés en vidéo.</p>
+        </div>
+        <ol class="index" data-revele="cascade">
+          <li><a class="projet" href="projets/all-nailzz.html" data-video="assets/video/all-nailzz-on-me.mp4">
+            <span class="num">01</span>
+            <span class="titre">All Nailzz On Me</span>
+            <span class="type">Concept de site · vidéo</span>
+            <span class="phrase">Un site de nuit pour un salon d'ongles&nbsp;: le néon s'allume et le défilement met le travail en scène.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/na-affiche-440.avif"><img src="assets/img/apercu/na-affiche-440.jpg" width="440" height="274" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/pluie-studio.html" data-video="assets/video/pluie-studio.mp4">
+            <span class="num">02</span>
+            <span class="titre">Pluie Studio</span>
+            <span class="type">Concept de site · vidéo</span>
+            <span class="phrase">Tatouage, ongles et atelier sous un même toit, réunis sur un seul site.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/pl-affiche-440.avif"><img src="assets/img/apercu/pl-affiche-440.jpg" width="440" height="274" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/mr-barber.html" data-video="assets/video/mr-barber.mp4">
+            <span class="num">03</span>
+            <span class="titre">Mr Barber</span>
+            <span class="type">Concept de site · vidéo</span>
+            <span class="phrase">Un site immersif pour un salon de coiffure et de barbe, fidèle à son univers.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/mb-affiche-440.avif"><img src="assets/img/apercu/mb-affiche-440.jpg" width="440" height="274" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+        </ol>
+      </div>
+
+      <div class="chapitre">
+        <div class="categorie">
+          <h3>UX UI et web design <span class="nombre">(4)</span></h3>
+          <p class="note">Concepts menés en formation ou en autonomie.</p>
+        </div>
+        <ol class="index" data-revele="cascade">
+          <li><a class="projet" href="projets/happy-end.html">
+            <span class="num">04</span>
+            <span class="titre">Happy End</span>
+            <span class="type">Concept de marque</span>
+            <span class="phrase">Le site d'une marque de vêtements&nbsp;: ma première mise en page web, sur Figma.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/happyend-slide-1-440.avif"><img src="assets/img/apercu/happyend-slide-1-440.jpg" width="440" height="542" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/nike.html">
+            <span class="num">05</span>
+            <span class="titre">Nike</span>
+            <span class="type">Concept de refonte</span>
+            <span class="phrase">Une page d'accueil immersive, où le sport passe avant les produits.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/nike-accueil-page-440.avif"><img src="assets/img/apercu/nike-accueil-page-440.jpg" width="440" height="310" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/noise.html">
+            <span class="num">06</span>
+            <span class="titre">Noise.</span>
+            <span class="type">Concept de webzine</span>
+            <span class="phrase">Un webzine qui met en avant la dimension artistique du rap.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/noise-desktop-1-440.avif"><img src="assets/img/apercu/noise-desktop-1-440.jpg" width="440" height="372" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/running.html">
+            <span class="num">07</span>
+            <span class="titre">App de running</span>
+            <span class="type">Concept d'application</span>
+            <span class="phrase">Une application de course, pour apprendre à composer sur un écran de téléphone.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/running-iphone-1-440.avif"><img src="assets/img/apercu/running-iphone-1-440.jpg" width="440" height="956" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+        </ol>
+      </div>
+
+      <div class="chapitre">
+        <div class="categorie">
+          <h3>Identité visuelle <span class="nombre">(1)</span></h3>
+        </div>
+        <ol class="index" data-revele="cascade">
+          <li><a class="projet" href="projets/identite.html">
+            <span class="num">08</span>
+            <span class="titre">D'un nom à un logo</span>
+            <span class="type">Identité personnelle</span>
+            <span class="phrase">Mon identité visuelle&nbsp;: les deux «&nbsp;l&nbsp;» de Guillemot deviennent des touches de piano.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/piv-logo-detoure-440.avif"><img src="assets/img/apercu/piv-logo-detoure-440.png" width="440" height="86" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+        </ol>
+      </div>
+
+      <div class="chapitre">
+        <div class="categorie">
+          <h3>Affiches et photo <span class="nombre">(3)</span></h3>
+        </div>
+        <ol class="index" data-revele="cascade">
+          <li><a class="projet" href="projets/affiches.html">
+            <span class="num">09</span>
+            <span class="titre">Affiches</span>
+            <span class="type">Concerts et cinéma</span>
+            <span class="phrase">Des affiches de concerts et un concept d'affiche de film, réalisés sur Photoshop.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/affiche-jolagreen-440.avif"><img src="assets/img/apercu/affiche-jolagreen-440.jpg" width="440" height="622" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/3x1000.html">
+            <span class="num">10</span>
+            <span class="titre">3x1000</span>
+            <span class="type">Photo de clip</span>
+            <span class="phrase">Trois rappeurs photographiés de nuit, retouchés puis mis en scène avec une typographie géante.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/3x1000-rd92-440.avif"><img src="assets/img/apercu/3x1000-rd92-440.jpg" width="440" height="330" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/expositions.html">
+            <span class="num">11</span>
+            <span class="titre">Expositions</span>
+            <span class="type">Affiches culturelles</span>
+            <span class="phrase">Des exercices d'affiches d'exposition dans l'esprit du Louvre, réalisés sur InDesign.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/affiche-david-440.avif"><img src="assets/img/apercu/affiche-david-440.jpg" width="440" height="622" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+        </ol>
+      </div>
+
+      <div class="chapitre">
+        <div class="categorie">
+          <h3>Médias et son <span class="nombre">(3)</span></h3>
+        </div>
+        <ol class="index" data-revele="cascade">
+          <li><a class="projet" href="projets/heinfo.html">
+            <span class="num">12</span>
+            <span class="titre">(hein)fo</span>
+            <span class="type">Média vidéo</span>
+            <span class="phrase">L'actualité expliquée en une minute, en format court.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/heinfo-carrousel-1-intro-440.avif"><img src="assets/img/apercu/heinfo-carrousel-1-intro-440.jpg" width="440" height="550" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/recul.html">
+            <span class="num">13</span>
+            <span class="titre">reCUL</span>
+            <span class="type">Chaîne YouTube</span>
+            <span class="phrase">Une chaîne pour parler des sujets tabous, avec humour et des sources.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/recul-land-440.avif"><img src="assets/img/apercu/recul-land-440.jpg" width="440" height="220" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+          <li><a class="projet" href="projets/prod-jaya.html">
+            <span class="num">14</span>
+            <span class="titre">Prod. Jaya</span>
+            <span class="type">Beatmaking</span>
+            <span class="phrase">Des instrus produites pour des rappeurs de mon entourage.</span>
+            <span class="apercu"><picture><source type="image/avif" srcset="assets/img/apercu/beatmaking-cover-410-alice-440.avif"><img src="assets/img/apercu/beatmaking-cover-410-alice-440.jpg" width="440" height="440" alt="" loading="lazy" decoding="async"></picture></span>
+          </a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="apropos" id="a-propos" aria-labelledby="t-apropos">
+      <div class="ap-ouverture">
+        <p class="ap-capitales">Je m'appelle Yoan, j'ai <span data-naissance="2004-01">22</span>&nbsp;ans. Après deux années de droit, j'ai choisi le design&nbsp;: je suis aujourd'hui en 2e année de Bachelor Digital, option web design, à Digital Campus Paris.</p>
+        <div class="ap-texte">
+          <p class="ap-bonjour">Enchanté.</p>
+          <p>Mon fil conducteur&nbsp;: donner une identité à chaque création, en reliant le sens, l'esthétique et l'émotion. Je conçois sur Figma, retouche sur Photoshop et Illustrator, et prototype en code avec Claude Code.</p>
+          <p>En dehors des écrans, la composition d'instrumentales sur FL Studio et la pratique de la callisthénie sont mon quotidien. J'ai aussi fait du karaté en compétition, jusqu'à la ceinture noire.</p>
+        </div>
+        <h2 id="t-apropos" class="ap-titre" data-revele="titre">
+          <span class="sr">À propos</span>
+          <span class="ap-a masque" aria-hidden="true"><span>À</span></span>
+          <span class="ap-propos masque" aria-hidden="true"><span>PROPOS</span></span>
+          <!-- Quand la photo arrivera, elle prend la place du O : remplacer les deux lignes ci-dessus par
+          <span class="ap-mot" aria-hidden="true"><span class="ap-a">À</span> PR</span>
+          <span class="ap-photo" aria-hidden="true"></span>
+          <span aria-hidden="true">POS</span> -->
+
+        </h2>
+      </div>
+
+      <div class="ap-suite">
+        <div>
+          <h3 class="ap-label">Compétences</h3>
+          <ol class="ap-liste ap-competences" data-revele="cascade">
+            <li><span class="ap-num">01</span><p class="ap-nom">UI/UX</p><p>Wireframes, prototypes interactifs, composants et auto layout sur Figma, recherche utilisateur, personas, architecture de l'information</p></li>
+            <li><span class="ap-num">02</span><p class="ap-nom">Identité</p><p>Direction artistique, chartes graphiques, identités visuelles, logos, affiches et flyers</p></li>
+            <li><span class="ap-num">03</span><p class="ap-nom">Contenu</p><p>Vidéos courtes, carrousels, miniatures, montage, écriture de scripts, production musicale</p></li>
+            <li><span class="ap-num">04</span><p class="ap-nom">Code et IA</p><p>Intégration HTML et CSS, WordPress et Elementor, prompting IA, prototypage et automatisation avec Claude Code</p></li>
+          </ol>
+        </div>
+
+        <div class="ap-parcours" data-revele="cascade">
+          <div>
+            <h3 class="ap-label">Expériences</h3>
+            <ul class="ap-liste ap-lignes">
+              <li><time>2026</time><span>Créateur du média d'information (hein)fo<br>Réseaux sociaux, depuis octobre 2026</span></li>
+              <li><time>2026</time><span>Community manager, veille et montage<br>Trend France, Paris</span></li>
+              <li><time>2026</time><span>Direction éditoriale de la chaîne YouTube reCUL<br>Paris</span></li>
+              <li><time>2025</time><span>Scénario, casting et son, film du concours Grand Angle et MAIF<br>Paris</span></li>
+              <li><time>2025</time><span>Réalisation du reportage sur Yoyaku, cadrage et son<br>Paris</span></li>
+              <li><time>2024</time><span>Stage au service juridique<br>Daikin, Nanterre</span></li>
+            </ul>
           </div>
-          <div class="photo">
-            <picture><source type="image/avif" srcset="assets/img/portrait-yoan-1-640.avif 640w, assets/img/portrait-yoan-1-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 200vw, 90vw"><img src="assets/img/portrait-yoan-1-1200.jpg" srcset="assets/img/portrait-yoan-1-640.jpg 640w, assets/img/portrait-yoan-1-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 200vw, 90vw" width="1200" height="853" alt="Yoan Guillemot en studio, casque sur les oreilles, face au micro" fetchpriority="high" decoding="async"></picture>
-            <div class="lines">
-              <a href="#happy-end"><span class="k">p.10 / Concept</span><span class="t">Happy End, une marque de vêtements</span></a>
-              <a href="#identite"><span class="k">p.18 / Identité</span><span class="t">D'un nom à un logo</span></a>
-              <a href="#heinfo"><span class="k">p.26 / Média</span><span class="t">(hein)fo, l'info en une minute</span></a>
+          <div>
+            <h3 class="ap-label">Formation</h3>
+            <ul class="ap-liste ap-lignes">
+              <li><time>2025</time><span>Bachelor Digital, option web design, 2e année<br>Digital Campus Paris</span></li>
+              <li><time>2022</time><span>Licence de droit, niveau L2<br>Université Paris-Saclay, Sceaux</span></li>
+              <li><time>2022</time><span>Bac maths, maths expertes et SES, mention Bien<br>Lycée Saint-Michel, Paris</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="ap-label">Outils et langues</h3>
+            <div class="ap-outils">
+              <p>Figma, Photoshop, Illustrator, InDesign, WordPress, Elementor, Premiere Pro, Lightroom, CapCut, FL Studio, Claude Code</p>
+              <p>Français, anglais B2, allemand B1</p>
             </div>
           </div>
-          <div class="barcode" aria-hidden="true"><svg viewBox="0 0 166 40" preserveAspectRatio="none" fill="currentColor"><rect x="0" width="1" height="40"/><rect x="3" width="1" height="40"/><rect x="6" width="3" height="40"/><rect x="11" width="1" height="40"/><rect x="14" width="2" height="40"/><rect x="17" width="1" height="40"/><rect x="19" width="2" height="40"/><rect x="22" width="1" height="40"/><rect x="24" width="2" height="40"/><rect x="28" width="1" height="40"/><rect x="31" width="3" height="40"/><rect x="36" width="1" height="40"/><rect x="39" width="1" height="40"/><rect x="42" width="1" height="40"/><rect x="45" width="3" height="40"/><rect x="50" width="1" height="40"/><rect x="53" width="1" height="40"/><rect x="55" width="1" height="40"/><rect x="57" width="2" height="40"/><rect x="60" width="1" height="40"/><rect x="62" width="1" height="40"/><rect x="65" width="1" height="40"/><rect x="68" width="3" height="40"/><rect x="73" width="1" height="40"/><rect x="76" width="2" height="40"/><rect x="80" width="1" height="40"/><rect x="83" width="3" height="40"/><rect x="88" width="1" height="40"/><rect x="91" width="3" height="40"/><rect x="96" width="1" height="40"/><rect x="99" width="3" height="40"/><rect x="104" width="1" height="40"/><rect x="107" width="1" height="40"/><rect x="109" width="1" height="40"/><rect x="111" width="2" height="40"/><rect x="114" width="1" height="40"/><rect x="116" width="3" height="40"/><rect x="121" width="1" height="40"/><rect x="124" width="3" height="40"/><rect x="129" width="1" height="40"/><rect x="132" width="1" height="40"/><rect x="134" width="1" height="40"/><rect x="136" width="2" height="40"/><rect x="139" width="1" height="40"/><rect x="141" width="2" height="40"/><rect x="144" width="1" height="40"/><rect x="146" width="2" height="40"/><rect x="149" width="1" height="40"/><rect x="151" width="2" height="40"/><rect x="155" width="1" height="40"/><rect x="158" width="3" height="40"/><rect x="163" width="1" height="40"/></svg><p><span>3 770001</span><span>202611</span></p></div>
-          <a class="open" href="#sommaire">Ouvrir le magazine <span aria-hidden="true">&#8594;</span></a>
         </div>
 
-        <div class="pg p-edito verso">
-          <p class="rh"><span>N°01 / Hiver 2026</span><span>Édito</span></p>
-          <h2 class="d">Sommaire</h2>
-          <div class="edito">
-            <p class="lead">Deux années de droit, puis le design. Ce numéro rassemble ce que j'ai fait depuis&nbsp;: des interfaces, une identité, des affiches, des photos, un média et des instrus.</p>
-            <p class="body">Chaque projet part d'un monde réel, le rap, le sport, l'info, et cherche la forme qui lui va. Les projets d'interface sont des <strong>concepts</strong>, menés à l'école ou seul. Les doubles pages suivent leurs images&nbsp;: une affiche ne se montre pas comme une application.</p>
-            <p class="sign">Yoan Guillemot</p>
-          </div>
-          <p class="fo"><span><b>02</b></span><span>Édito</span></p>
-        </div>
-        <div class="pg p-toc">
-          <p class="rh"><span>Au sommaire</span><span>yoanguillemot.fr</span></p>
-          <ol class="toc">
-            <li>
-              <h3>Maquettes fonctionnelles</h3>
-              <ol>
-                <li><a href="#all-nailzz"><span class="n">04</span><span class="ti">All Nailzz On Me</span><span class="ty">concept de site</span></a></li>
-                <li><a href="#pluie-studio"><span class="n">06</span><span class="ti">Pluie Studio</span><span class="ty">concept de site</span></a></li>
-                <li><a href="#mr-barber"><span class="n">08</span><span class="ti">Mr Barber</span><span class="ty">concept de site</span></a></li>
-              </ol>
-            </li>
-            <li>
-              <h3>UX UI et web design</h3>
-              <ol>
-                <li><a href="#happy-end"><span class="n">10</span><span class="ti">Happy End</span><span class="ty">concept de marque</span></a></li>
-                <li><a href="#nike"><span class="n">12</span><span class="ti">Nike</span><span class="ty">concept de refonte</span></a></li>
-                <li><a href="#noise"><span class="n">14</span><span class="ti">Noise.</span><span class="ty">concept de webzine</span></a></li>
-                <li><a href="#running"><span class="n">16</span><span class="ti">App de running</span><span class="ty">concept d'application</span></a></li>
-              </ol>
-            </li>
-            <li>
-              <h3>Identité visuelle</h3>
-              <ol><li><a href="#identite"><span class="n">18</span><span class="ti">D'un nom à un logo</span><span class="ty">identité personnelle</span></a></li></ol>
-            </li>
-            <li>
-              <h3>Affiches et photo</h3>
-              <ol>
-                <li><a href="#concerts"><span class="n">20</span><span class="ti">Affiches</span><span class="ty">concerts et cinéma</span></a></li>
-                <li><a href="#x3000"><span class="n">22</span><span class="ti">3x1000</span><span class="ty">photo de clip</span></a></li>
-                <li><a href="#expositions"><span class="n">24</span><span class="ti">Expositions</span><span class="ty">affiches culturelles</span></a></li>
-              </ol>
-            </li>
-            <li>
-              <h3>Médias et son</h3>
-              <ol>
-                <li><a href="#heinfo"><span class="n">26</span><span class="ti">(hein)fo</span><span class="ty">média vidéo</span></a></li>
-                <li><a href="#recul"><span class="n">28</span><span class="ti">reCUL</span><span class="ty">chaîne YouTube</span></a></li>
-                <li><a href="#beatmaking"><span class="n">30</span><span class="ti">Beatmaking</span><span class="ty">trois instrus</span></a></li>
-              </ol>
-            </li>
-            <li>
-              <h3>Fin</h3>
-              <ol><li><a href="#parcours"><span class="n">32</span><span class="ti">Parcours</span><span class="ty">entretien</span></a></li></ol>
-            </li>
-          </ol>
-          <p class="fo"><span><b>03</b></span><span>Sommaire</span></p>
-        </div>
+        <p class="ap-liens">
+          <a class="bouton bouton-contour" href="https://www.linkedin.com/in/yoan-guillemot/" rel="noopener" target="_blank">LinkedIn<span class="sr"> (nouvel onglet)</span></a>
+          <a class="bouton bouton-contour" href="https://www.instagram.com/jaya7prod/" rel="noopener" target="_blank">Instagram<span class="sr"> (nouvel onglet)</span></a>
+        </p>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+  </main>
 
-<section class="s" id="all-nailzz" data-halo="#c0357e #b9859c" data-folio="p.04" aria-labelledby="t-na">
-  <div class="sp cn na">
-    <div class="pg">
-      <div class="cn-ecran">
-        <video class="cn-video" muted loop playsinline preload="none" width="1120" height="700" data-src="assets/video/all-nailzz-on-me.mp4" data-affiche="assets/img/na-affiche.avif" aria-label="Le site en mouvement : le titre en néon s'allume, une citation se surligne, les niveaux de nail art défilent, puis la galerie"></video>
-        <span class="cn-avance" aria-hidden="true"></span>
-        <button class="cn-lecture arret" type="button">
-          <span class="cn-pastille">
-            <span class="cn-rond" aria-hidden="true"><svg class="cn-jouer" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="cn-stop" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
-            <span class="cn-nom">Lire la vidéo</span>
-            <span class="cn-duree">14 s</span>
-          </span>
-        </button>
-      </div>
-      <p class="cn-films cap">Le site en mouvement, 14 secondes. Néon, texte surligné au défilement, sélecteur de niveaux, galerie horizontale.</p>
-      <div class="cn-mobiles">
-        <figure><div class="cn-tel"><a class="zoom" href="assets/img/na-mob-accueil-780.jpg" data-hd="assets/img/na-mob-accueil-780.avif" aria-label="Agrandir : Version téléphone : le titre en néon sur fond noir"><picture><source type="image/avif" srcset="assets/img/na-mob-accueil-390.avif 390w, assets/img/na-mob-accueil-780.avif 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/na-mob-accueil-780.jpg" srcset="assets/img/na-mob-accueil-390.jpg 390w, assets/img/na-mob-accueil-780.jpg 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="780" height="1688" alt="Version téléphone : le titre en néon sur fond noir" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">01 / Accueil</figcaption></figure>
-        <figure><div class="cn-tel"><a class="zoom" href="assets/img/na-mob-niveau-780.jpg" data-hd="assets/img/na-mob-niveau-780.avif" aria-label="Agrandir : Version téléphone : le sélecteur au niveau 4"><picture><source type="image/avif" srcset="assets/img/na-mob-niveau-390.avif 390w, assets/img/na-mob-niveau-780.avif 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/na-mob-niveau-780.jpg" srcset="assets/img/na-mob-niveau-390.jpg 390w, assets/img/na-mob-niveau-780.jpg 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="780" height="1688" alt="Version téléphone : le sélecteur au niveau 4" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">02 / Niveaux</figcaption></figure>
-        <figure><div class="cn-tel"><a class="zoom" href="assets/img/na-mob-book-780.jpg" data-hd="assets/img/na-mob-book-780.avif" aria-label="Agrandir : Version téléphone : la galerie en tirages collés"><picture><source type="image/avif" srcset="assets/img/na-mob-book-390.avif 390w, assets/img/na-mob-book-780.avif 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/na-mob-book-780.jpg" srcset="assets/img/na-mob-book-390.jpg 390w, assets/img/na-mob-book-780.jpg 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="780" height="1688" alt="Version téléphone : la galerie en tirages collés" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">03 / Le book</figcaption></figure>
-      </div>
-      <p class="fo"><span><b>04</b></span><span>All Nailzz On Me</span></p>
+  <footer class="contact" id="contact" aria-labelledby="t-contact">
+    <h2 id="t-contact" class="ct-titre" data-revele="titre"><span class="masque"><span>Écrivez-moi.</span></span></h2>
+    <p class="ct-pour">Pour une alternance en web design ou pour votre projet&nbsp;:<br class="ordi"> site, identité visuelle, affiche, contenu.</p>
+    <a class="ct-mail" href="mailto:yoangui809@gmail.com">yoangui809@gmail.com</a>
+    <div class="ct-actions">
+      <a class="bouton ct-plein" href="mailto:yoangui809@gmail.com">Écrire un mail</a>
+      <button class="bouton ct-contour" type="button" data-copier="yoangui809@gmail.com" hidden><span class="ct-texte">Copier l'adresse</span></button>
+      <a class="bouton ct-contour" href="assets/docs/cv-yoan-guillemot.pdf" download>Télécharger le CV</a>
     </div>
-    <div class="pg">
-      <p class="rh"><span>Concept non officiel</span><span>Sans lien avec le salon</span></p>
-      <p class="rub">Maquette fonctionnelle / Concept de site</p>
-      <h2 class="d" id="t-na"><span>All Nailzz</span><span>On Me</span></h2>
-      <p class="lead">Un site de nuit pour un salon d'ongles, où le néon s'allume et où le défilement met le travail en scène.</p>
-      <div class="body cols-2 drop">
-        <p>Le noir et le rose néon posent l'ambiance. Le titre s'allume lettre par lettre, puis ses lignes quittent l'écran pour laisser place à un avis, dont les mots <strong>s'éclairent au défilement</strong>.</p>
-        <p>La pièce centrale est le <strong>sélecteur de niveaux</strong>&nbsp;: chaque nail art a sa couleur, sa photo et son prix. La galerie défile ensuite à l'horizontale, comme des tirages collés.</p>
-      </div>
-      <div class="cn-plus">
-        <figure><div class="fig"><a class="zoom" href="assets/img/na-tarifs-1200.jpg" data-hd="assets/img/na-tarifs-1200.avif" aria-label="Agrandir : Page des tarifs sur fond citron : mains, pieds et cils en trois colonnes"><picture><source type="image/avif" srcset="assets/img/na-tarifs-640.avif 640w, assets/img/na-tarifs-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 20vw"><img src="assets/img/na-tarifs-1200.jpg" srcset="assets/img/na-tarifs-640.jpg 640w, assets/img/na-tarifs-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 20vw" width="1200" height="750" alt="Page des tarifs sur fond citron : mains, pieds et cils en trois colonnes" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Tous les tarifs sur un écran</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/na-academy-1200.jpg" data-hd="assets/img/na-academy-1200.avif" aria-label="Agrandir : Page Academy sur fond bleu : deux formations côte à côte"><picture><source type="image/avif" srcset="assets/img/na-academy-640.avif 640w, assets/img/na-academy-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 20vw"><img src="assets/img/na-academy-1200.jpg" srcset="assets/img/na-academy-640.jpg 640w, assets/img/na-academy-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 20vw" width="1200" height="750" alt="Page Academy sur fond bleu : deux formations côte à côte" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">La page Academy</figcaption></figure>
-      </div>
-      <ul class="sw" aria-label="Palette du projet">
-        <li style="--c:#08060B">Noir nuit<b>#08060B</b></li>
-        <li style="--c:#FF2E97;--tc:#08060B">Rose néon<b>#FF2E97</b></li>
-        <li style="--c:#D7FF3A;--tc:#08060B">Citron<b>#D7FF3A</b></li>
-        <li style="--c:#2F35FF">Bleu<b>#2F35FF</b></li>
-      </ul>
-      <div class="cn-credit">
-        <p class="cap">Ongles et photos&nbsp;: le salon All Nailzz On Me. Avis cités&nbsp;: Planity.</p>
-        <p class="links"><a href="https://www.instagram.com/allnailzzonme/" rel="noopener" target="_blank">Instagram @allnailzzonme</a></p>
-      </div>
-      <p class="fo"><span><b>05</b></span><span>Démonstration en entretien</span></p>
-    </div>
-  </div>
-</section>
+    <p class="sr ct-annonce" aria-live="polite"></p>
 
-<section class="s" id="pluie-studio" data-halo="#8b7d68 #6f92bf" data-folio="p.06" aria-labelledby="t-pl">
-  <div class="sp cn pl">
-    <div class="pg">
-      <p class="rh"><span>Concept non officiel</span><span>Sans lien avec le studio</span></p>
-      <p class="rub">Maquette fonctionnelle / Concept de site</p>
-      <h2 class="d" id="t-pl"><span>Pluie Studio</span></h2>
-      <p class="lead">Tatouage, ongles et atelier partagent le même toit. Je les ai réunis sur un seul site.</p>
-      <div class="body cols-2 drop">
-        <p>Ce qui m'a plu chez Pluie, ce sont ces univers très différents <strong>sous un même toit</strong>. Leurs stories à la une présentent chaque artiste&nbsp;: une super idée, que j'ai voulu prolonger.</p>
-        <p>Les artistes et leurs créations passent au premier plan. Les lettres du logo tombent, l'équipe se pose au défilement et les polaroïds se <strong>déplacent à la souris</strong>.</p>
+    <div class="ct-infos" data-revele="cascade">
+      <div>
+        <h3>Alternance</h3>
+        <p>Dès maintenant,<br class="ordi"> 3&nbsp;jours en entreprise, 2&nbsp;jours à l'école</p>
       </div>
-      <div class="pile">
-        <figure class="pola a"><div class="fig"><a class="zoom" href="assets/img/pl-equipe-1200.jpg" data-hd="assets/img/pl-equipe-1200.avif" aria-label="Agrandir : Page de l'équipe sur fond nuit : les cartes des artistes sous le titre Qui tatoue ? Qui pose ? Qui crée ?"><picture><source type="image/avif" srcset="assets/img/pl-equipe-640.avif 640w, assets/img/pl-equipe-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 80vw, 20vw"><img src="assets/img/pl-equipe-1200.jpg" srcset="assets/img/pl-equipe-640.jpg 640w, assets/img/pl-equipe-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 80vw, 20vw" width="1200" height="750" alt="Page de l'équipe sur fond nuit : les cartes des artistes sous le titre Qui tatoue ? Qui pose ? Qui crée ?" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">L'équipe, carte par carte</figcaption></figure>
-        <figure class="pola b"><div class="fig"><a class="zoom" href="assets/img/pl-fiche-1200.jpg" data-hd="assets/img/pl-fiche-1200.avif" aria-label="Agrandir : Fiche d'une artiste sur fond rose : portrait découpé en fleur et description de son univers"><picture><source type="image/avif" srcset="assets/img/pl-fiche-640.avif 640w, assets/img/pl-fiche-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 80vw, 20vw"><img src="assets/img/pl-fiche-1200.jpg" srcset="assets/img/pl-fiche-640.jpg 640w, assets/img/pl-fiche-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 80vw, 20vw" width="1200" height="750" alt="Fiche d'une artiste sur fond rose : portrait découpé en fleur et description de son univers" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Une page par artiste</figcaption></figure>
+      <div>
+        <h3>Un projet</h3>
+        <p>Un site, une identité, une affiche<br class="ordi"> ou du contenu&nbsp;: parlons-en.</p>
       </div>
-      <div class="cn-credit">
-        <p class="cap">Œuvres et photos&nbsp;: Pluie Studio et ses artistes, à qui elles appartiennent.</p>
-        <p class="links"><a href="https://www.instagram.com/pluiestudio.raw/" rel="noopener" target="_blank">Instagram @pluiestudio.raw</a></p>
+      <div>
+        <h3>Ailleurs</h3>
+        <p><a href="https://www.linkedin.com/in/yoan-guillemot/" rel="noopener" target="_blank">LinkedIn →<span class="sr"> (nouvel onglet)</span></a><br class="ordi"><span class="mobile">&nbsp;&nbsp;&nbsp;</span><a href="https://www.instagram.com/jaya7prod/" rel="noopener" target="_blank">Instagram →<span class="sr"> (nouvel onglet)</span></a></p>
       </div>
-      <p class="fo"><span><b>06</b></span><span>Pluie Studio</span></p>
     </div>
-    <div class="pg">
-      <div class="cadre">
-        <div class="cn-ecran">
-        <video class="cn-video" muted loop playsinline preload="none" width="1120" height="700" data-src="assets/video/pluie-studio.mp4" data-affiche="assets/img/pl-affiche.avif" aria-label="Le site en mouvement : le logo se compose, les univers et l'équipe arrivent au défilement, les créations tombent en pluie, puis des polaroïds sont déplacés à la souris"></video>
-        <span class="cn-avance" aria-hidden="true"></span>
-        <button class="cn-lecture arret" type="button">
-          <span class="cn-pastille">
-            <span class="cn-rond" aria-hidden="true"><svg class="cn-jouer" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="cn-stop" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
-            <span class="cn-nom">Lire la vidéo</span>
-            <span class="cn-duree">15 s</span>
-          </span>
-        </button>
-      </div>
-        <p class="cap">Le site en mouvement, 15 secondes. Logo animé, cartes de l'équipe, pluie de créations, polaroïds à déplacer.</p>
-      </div>
-      <figure class="pola grand"><div class="fig"><a class="zoom" href="assets/img/pl-averse-1200.jpg" data-hd="assets/img/pl-averse-1200.avif" aria-label="Agrandir : Section Il pleut des créations sur fond jaune : un mur de tatouages et de poses d'ongles"><picture><source type="image/avif" srcset="assets/img/pl-averse-640.avif 640w, assets/img/pl-averse-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 90vw, 40vw"><img src="assets/img/pl-averse-1200.jpg" srcset="assets/img/pl-averse-640.jpg 640w, assets/img/pl-averse-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 90vw, 40vw" width="1200" height="750" alt="Section Il pleut des créations sur fond jaune : un mur de tatouages et de poses d'ongles" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Il pleut des créations</figcaption></figure>
-      <ul class="sw" aria-label="Palette du projet">
-        <li style="--c:#D2E6FF;--tc:#221D38">Ciel<b>#D2E6FF</b></li>
-        <li style="--c:#FF9FD0;--tc:#221D38">Rose<b>#FF9FD0</b></li>
-        <li style="--c:#FFD23F;--tc:#221D38">Cire<b>#FFD23F</b></li>
-        <li style="--c:#221D38">Encre<b>#221D38</b></li>
-      </ul>
-      <p class="fo"><span><b>07</b></span><span>Démonstration en entretien</span></p>
-    </div>
-  </div>
-</section>
 
-<section class="s" id="mr-barber" data-halo="#8a684a #5c4632" data-folio="p.08" aria-labelledby="t-mb">
-  <div class="sp cn mb">
-    <div class="pg">
-      <div class="cn-ecran">
-        <video class="cn-video" muted loop playsinline preload="none" width="1120" height="700" data-src="assets/video/mr-barber.mp4" data-affiche="assets/img/mb-affiche.avif" aria-label="Le site en mouvement : la vidéo du barbier s'agrandit jusqu'au plein écran, le texte s'éclaire, les coupes défilent à l'horizontale et la photo des tarifs change au survol"></video>
-        <span class="cn-avance" aria-hidden="true"></span>
-        <button class="cn-lecture arret" type="button">
-          <span class="cn-pastille">
-            <span class="cn-rond" aria-hidden="true"><svg class="cn-jouer" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="cn-stop" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span>
-            <span class="cn-nom">Lire la vidéo</span>
-            <span class="cn-duree">15 s</span>
-          </span>
-        </button>
-      </div>
-      <div class="texte">
-        <p class="rub">Maquette fonctionnelle / Concept de site</p>
-        <h2 class="d" id="t-mb"><span>Mr <em>Barber</em></span></h2>
-        <p class="lead">Un site immersif pour un salon de coiffure et de barbe, rien qu'à son image.</p>
-        <div class="body cols-2 drop">
-          <p>En ouvrant le site, une vidéo du barbier au travail <strong>s'agrandit jusqu'au plein écran</strong> pendant que les lettres du nom s'envolent. Puis le texte s'allume au défilement.</p>
-          <p>Les réalisations défilent en galerie, les tarifs se déplient par catégorie et les réservations passent <strong>toujours par Planity</strong>. J'ai pensé d'abord au téléphone.</p>
-        </div>
-      </div>
-      <p class="fo"><span><b>08</b></span><span>Mr Barber</span></p>
+    <div class="ct-pied">
+      <p>© 2026 Yoan Guillemot</p>
+      <p class="ct-legal"><a href="mentions-legales.html">Mentions légales</a><a href="politique-confidentialite.html">Confidentialité</a></p>
+      <a href="#haut"><span class="ordi">Revenir en haut</span><span class="mobile">Haut</span> ↑</a>
     </div>
-    <div class="pg">
-      <p class="rh"><span>Concept non officiel</span><span>Sans lien avec le salon</span></p>
-      <figure class="large"><div class="fig"><a class="zoom" href="assets/img/mb-realisations-1200.jpg" data-hd="assets/img/mb-realisations-1200.avif" aria-label="Agrandir : Galerie des réalisations : tresses, dégradés et locks qui défilent à l'horizontale"><picture><source type="image/avif" srcset="assets/img/mb-realisations-640.avif 640w, assets/img/mb-realisations-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 40vw"><img src="assets/img/mb-realisations-1200.jpg" srcset="assets/img/mb-realisations-640.jpg 640w, assets/img/mb-realisations-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 40vw" width="1200" height="750" alt="Galerie des réalisations : tresses, dégradés et locks qui défilent à l'horizontale" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Les réalisations, de près</figcaption></figure>
-      <div class="cn-mobiles">
-        <figure><div class="cn-tel"><a class="zoom" href="assets/img/mb-mob-accueil-780.jpg" data-hd="assets/img/mb-mob-accueil-780.avif" aria-label="Agrandir : Version téléphone : l'accueil en vidéo avec le nom du salon"><picture><source type="image/avif" srcset="assets/img/mb-mob-accueil-390.avif 390w, assets/img/mb-mob-accueil-780.avif 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 40vw, 10vw"><img src="assets/img/mb-mob-accueil-780.jpg" srcset="assets/img/mb-mob-accueil-390.jpg 390w, assets/img/mb-mob-accueil-780.jpg 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 40vw, 10vw" width="780" height="1688" alt="Version téléphone : l'accueil en vidéo avec le nom du salon" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">01 / Accueil</figcaption></figure>
-        <figure><div class="cn-tel"><a class="zoom" href="assets/img/mb-mob-galerie-780.jpg" data-hd="assets/img/mb-mob-galerie-780.avif" aria-label="Agrandir : Version téléphone : la galerie des réalisations"><picture><source type="image/avif" srcset="assets/img/mb-mob-galerie-390.avif 390w, assets/img/mb-mob-galerie-780.avif 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 40vw, 10vw"><img src="assets/img/mb-mob-galerie-780.jpg" srcset="assets/img/mb-mob-galerie-390.jpg 390w, assets/img/mb-mob-galerie-780.jpg 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 40vw, 10vw" width="780" height="1688" alt="Version téléphone : la galerie des réalisations" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">02 / Galerie</figcaption></figure>
-        <figure><div class="cn-tel"><a class="zoom" href="assets/img/mb-mob-tarifs-780.jpg" data-hd="assets/img/mb-mob-tarifs-780.avif" aria-label="Agrandir : Version téléphone : les prestations et tarifs par catégorie"><picture><source type="image/avif" srcset="assets/img/mb-mob-tarifs-390.avif 390w, assets/img/mb-mob-tarifs-780.avif 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 40vw, 10vw"><img src="assets/img/mb-mob-tarifs-780.jpg" srcset="assets/img/mb-mob-tarifs-390.jpg 390w, assets/img/mb-mob-tarifs-780.jpg 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 40vw, 10vw" width="780" height="1688" alt="Version téléphone : les prestations et tarifs par catégorie" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">03 / Tarifs</figcaption></figure>
-        <figure><div class="cn-tel"><a class="zoom" href="assets/img/mb-mob-avis-780.jpg" data-hd="assets/img/mb-mob-avis-780.avif" aria-label="Agrandir : Version téléphone : les notes et avis clients"><picture><source type="image/avif" srcset="assets/img/mb-mob-avis-390.avif 390w, assets/img/mb-mob-avis-780.avif 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 40vw, 10vw"><img src="assets/img/mb-mob-avis-780.jpg" srcset="assets/img/mb-mob-avis-390.jpg 390w, assets/img/mb-mob-avis-780.jpg 780w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 40vw, 10vw" width="780" height="1688" alt="Version téléphone : les notes et avis clients" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">04 / Avis</figcaption></figure>
-      </div>
-      <ul class="sw" aria-label="Palette du projet">
-        <li style="--c:#0B0B0A">Noir<b>#0B0B0A</b></li>
-        <li style="--c:#F2EDE4;--tc:#0B0B0A">Ivoire<b>#F2EDE4</b></li>
-        <li style="--c:#D8B188;--tc:#0B0B0A">Or<b>#D8B188</b></li>
-      </ul>
-      <div class="cn-credit">
-        <p class="cap">Photos et vidéos&nbsp;: le salon Mr Barber. Notes et avis&nbsp;: Planity et Google.</p>
-        <p class="links"><a href="https://www.instagram.com/mr_.barber92/" rel="noopener" target="_blank">Instagram @mr_.barber92</a></p>
-      </div>
-      <p class="fo"><span><b>09</b></span><span>Démonstration en entretien</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="happy-end" data-halo="#8f0b0a #6d625a" data-folio="p.10" aria-labelledby="t-he">
-  <div class="sp he">
-    <div class="pg">
-      <p class="rh"><span>N°01 / Portfolio</span><span>.Concept</span></p>
-      <figure class="screen"><a class="zoom" href="assets/img/happyend-frame-1-1200.jpg" data-hd="assets/img/happyend-frame-1-1200.avif" aria-label="Agrandir : Accueil du site Happy End&nbsp;: une silhouette en marche, tout en noir, sur fond ivoire"><picture><source type="image/avif" srcset="assets/img/happyend-frame-1-640.avif 640w, assets/img/happyend-frame-1-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 90vw, 40vw"><img src="assets/img/happyend-frame-1-1200.jpg" srcset="assets/img/happyend-frame-1-640.jpg 640w, assets/img/happyend-frame-1-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 90vw, 40vw" width="1200" height="1483" alt="Accueil du site Happy End&nbsp;: une silhouette en marche, tout en noir, sur fond ivoire" loading="lazy" decoding="async"></picture></a></figure>
-      <p class="fo"><span><b>10</b></span><span>Happy End</span></p>
-      <div class="said">
-        <p class="xq">«&nbsp;Je voulais que les silhouettes sortent du fond.&nbsp;»</p>
-        <p class="body">C'était agréable à construire sur Figma, et j'y ai appris les bases de la compo&shy;si&shy;tion visuelle et typo&shy;gra&shy;phique pour le web.</p>
-      </div>
-      <span class="stk oval" style="--sw:27%;--r:-8deg;--bk:#FFFFF0;left:5%;top:7%"><picture><source type="image/avif" srcset="assets/img/sticker-he-logo-330.avif 330w" sizes="160px"><img src="assets/img/sticker-he-logo-330.png" srcset="assets/img/sticker-he-logo-330.png 330w" sizes="160px" width="330" height="270" alt="" loading="lazy" decoding="async"></picture></span>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>Identité et site de vente</span><span>Projet d'école</span></p>
-      <p class="rub">UX UI / Concept de marque</p>
-      <h2 class="d" id="t-he"><span>Happy End</span></h2>
-      <div class="ttl">
-        <p class="lead">Mes premiers pas dans la mise en page d'un site, sur Figma et pour ordinateur.</p>
-        <div class="body cols-2 drop">
-          <p>Je voulais m'essayer à la compo&shy;si&shy;tion en imaginant le site d'une marque de vêtements et d'acces&shy;soires. J'ai d'abord cherché du côté de la typo&shy;gra&shy;phie jusqu'à <strong>trouver le logo</strong>. Ensuite, j'ai <strong>créé les icônes</strong>.</p>
-          <p>Je cherchais un site original, avec des couleurs qui se complètent, où les articles se découvrent <strong>à travers les personnes</strong> qui les portent. D'où ces silhouettes qui sortent un peu du fond&nbsp;: elles apportent de la profondeur et attirent l'œil tout de suite.</p>
-        </div>
-      </div>
-      <div class="shots">
-        <figure class="fig"><a class="zoom" href="assets/img/happyend-slide-1-1200.jpg" data-hd="assets/img/happyend-slide-1-1200.avif" aria-label="Agrandir : Page collection de Happy End sur fond rouge sang"><picture><source type="image/avif" srcset="assets/img/happyend-slide-1-640.avif 640w, assets/img/happyend-slide-1-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw"><img src="assets/img/happyend-slide-1-1200.jpg" srcset="assets/img/happyend-slide-1-640.jpg 640w, assets/img/happyend-slide-1-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw" width="1200" height="1482" alt="Page collection de Happy End sur fond rouge sang" loading="lazy" decoding="async"></picture></a></figure>
-        <figure class="fig"><a class="zoom" href="assets/img/happyend-slide-2-1200.jpg" data-hd="assets/img/happyend-slide-2-1200.avif" aria-label="Agrandir : Page des films de campagne de Happy End sur fond noir"><picture><source type="image/avif" srcset="assets/img/happyend-slide-2-640.avif 640w, assets/img/happyend-slide-2-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw"><img src="assets/img/happyend-slide-2-1200.jpg" srcset="assets/img/happyend-slide-2-640.jpg 640w, assets/img/happyend-slide-2-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw" width="1200" height="1483" alt="Page des films de campagne de Happy End sur fond noir" loading="lazy" decoding="async"></picture></a></figure>
-      </div>
-      <p class="cap">Sur la page collection, à gauche, une tête et des chaussures débordent de leurs cadres.</p>
-      <ul class="sw" aria-label="Palette du projet">
-        <li style="--c:#810100">Rouge sang<b>#810100</b></li>
-        <li style="--c:#FFFFF0;--tc:#181717">Ivoire<b>#FFFFF0</b></li>
-        <li style="--c:#181717">Noir<b>#181717</b></li>
-      </ul>
-      <p class="fo"><span><b>11</b></span><span>UX UI</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="nike" data-halo="#2c4a66 #6b6b6b" data-folio="p.12" aria-labelledby="t-nk">
-  <div class="sp nk">
-    <div class="pg">
-      <figure class="turn ordi"><a class="zoom" href="assets/img/nike-slide-2-2000.jpg" data-hd="assets/img/nike-slide-2-2000.avif" aria-label="Agrandir : Concept d'accueil Nike : Kylian Mbappé en plein cri, sa tête et son poing passent devant les mots STAND OUT"><picture><source type="image/avif" srcset="assets/img/nike-accueil-page.avif" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 60vw"><img src="assets/img/nike-accueil-page.jpg" srcset="assets/img/nike-accueil-page.jpg" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 60vw" width="1591" height="1125" alt="Concept d'accueil Nike : Kylian Mbappé en plein cri, sa tête et son poing passent devant les mots STAND OUT" loading="lazy" decoding="async"></picture></a></figure>
-      <figure class="turn tel"><a class="zoom" href="assets/img/nike-slide-2-2000.jpg" data-hd="assets/img/nike-slide-2-2000.avif" aria-label="Agrandir : Concept d'accueil Nike : Kylian Mbappé en plein cri, sa tête et son poing passent devant les mots STAND OUT"><picture><source type="image/avif" srcset="assets/img/nike-slide-2-640.avif 640w, assets/img/nike-slide-2-1200.avif 1200w, assets/img/nike-slide-2-2000.avif 2000w" sizes="100vw"><img src="assets/img/nike-slide-2-1200.jpg" srcset="assets/img/nike-slide-2-640.jpg 640w, assets/img/nike-slide-2-1200.jpg 1200w, assets/img/nike-slide-2-2000.jpg 2000w" sizes="100vw" width="2000" height="1125" alt="Concept d'accueil Nike : Kylian Mbappé en plein cri, sa tête et son poing passent devant les mots STAND OUT" loading="lazy" decoding="async"></picture></a></figure>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>Concept de refonte</span><span>Sans lien avec la marque</span></p>
-      <p class="rub">UX UI / Concept</p>
-      <h2 class="d" id="t-nk"><span>Nike</span></h2>
-      <p class="lead">Une page d'accueil immersive, où le sport passe avant les produits.</p>
-      <div class="body cols-2 drop">
-        <p>Tout est parti de l'affiche, que j'ai réalisée sur Photo&shy;shop. Kylian Mbappé n'est pas simplement posé devant le texte&nbsp;: <strong>il fait partie de la typo&shy;gra&shy;phie</strong>. Sa tête passe devant le D de STAND, son poing devant le O de OUT.</p>
-        <p>J'ai voulu un accueil qui mette en valeur le joueur, la beauté de la photo et la compo&shy;si&shy;tion typo&shy;gra&shy;phique. L'idée est de <strong>remettre le sport en premier</strong> chez Nike&nbsp;: on entre par le basket, le football ou le golf, puis on découvre les produits.</p>
-      </div>
-      <div class="said">
-        <p class="xq">Le sport d'abord, les produits ensuite.</p>
-        <p class="body">J'ai mené la conception sur Figma, des wireframes jusqu'à ce premier résultat.</p>
-      </div>
-      <div class="duo">
-        <figure><div class="fig"><a class="zoom" href="assets/img/nike-slide-1-2000.jpg" data-hd="assets/img/nike-slide-1-2000.avif" aria-label="Agrandir : Second écran&nbsp;: trois cartes, basket, football et golf"><picture><source type="image/avif" srcset="assets/img/nike-slide-1-640.avif 640w, assets/img/nike-slide-1-1200.avif 1200w, assets/img/nike-slide-1-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 20vw"><img src="assets/img/nike-slide-1-1200.jpg" srcset="assets/img/nike-slide-1-640.jpg 640w, assets/img/nike-slide-1-1200.jpg 1200w, assets/img/nike-slide-1-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 20vw" width="2000" height="1125" alt="Second écran&nbsp;: trois cartes, basket, football et golf" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Écran 2, les trois disciplines</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/nike-slide-3-2000.jpg" data-hd="assets/img/nike-slide-3-2000.avif" aria-label="Agrandir : Wireframe en niveaux de gris des trois entrées"><picture><source type="image/avif" srcset="assets/img/nike-slide-3-640.avif 640w, assets/img/nike-slide-3-1200.avif 1200w, assets/img/nike-slide-3-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 20vw"><img src="assets/img/nike-slide-3-1200.jpg" srcset="assets/img/nike-slide-3-640.jpg 640w, assets/img/nike-slide-3-1200.jpg 1200w, assets/img/nike-slide-3-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 20vw" width="2000" height="1125" alt="Wireframe en niveaux de gris des trois entrées" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Le wireframe de départ</figcaption></figure>
-      </div>
-      <p class="fo"><span><b>13</b></span><span>Photoshop, Figma</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="noise" data-halo="#8fc52a #34401f" data-folio="p.14" aria-labelledby="t-nz">
-  <div class="sp nz">
-    <div class="pg">
-      <div class="head">
-        <p class="rub">Concept de webzine / Projet personnel</p>
-        <h2 class="d brand" id="t-nz"><span>noise.</span></h2>
-        <p class="lead">Un webzine qui met en avant la beauté artistique du rap.</p>
-        <p class="body">Je me suis inspiré de la mise en page de médias comme Kon&shy;bini, pour un résultat <strong>très visuel</strong>, où les images portent les articles.</p>
-      </div>
-      <figure class="fig wide"><a class="zoom" href="assets/img/noise-desktop-1-2000.jpg" data-hd="assets/img/noise-desktop-1-2000.avif" aria-label="Agrandir : Accueil de Noise.&nbsp;: trois articles de la semaine sur fond vert acide"><picture><source type="image/avif" srcset="assets/img/noise-desktop-1-640.avif 640w, assets/img/noise-desktop-1-1200.avif 1200w, assets/img/noise-desktop-1-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 45vw"><img src="assets/img/noise-desktop-1-1200.jpg" srcset="assets/img/noise-desktop-1-640.jpg 640w, assets/img/noise-desktop-1-1200.jpg 1200w, assets/img/noise-desktop-1-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 45vw" width="2000" height="1698" alt="Accueil de Noise.&nbsp;: trois articles de la semaine sur fond vert acide" loading="lazy" decoding="async"></picture></a></figure>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>Direction artistique web et UI</span><span>Figma</span></p>
-      <p class="body">Le rap traîne un univers sombre, une image parfois clichée. J'ai voulu la confronter à des <strong>couleurs contrastées</strong>, presque contradictoires, pour que la richesse artistique de cette musique passe devant.</p>
-      <figure class="fig tall"><a class="zoom" href="assets/img/noise-desktop-2-1200.jpg" data-hd="assets/img/noise-desktop-2-1200.avif" aria-label="Agrandir : Article mobile de Noise. consacré à Jolagreen23, en blocs noirs sur fond vert"><picture><source type="image/avif" srcset="assets/img/noise-desktop-2-640.avif 640w, assets/img/noise-desktop-2-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 26vw"><img src="assets/img/noise-desktop-2-1200.jpg" srcset="assets/img/noise-desktop-2-640.jpg 640w, assets/img/noise-desktop-2-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 26vw" width="1200" height="2207" alt="Article mobile de Noise. consacré à Jolagreen23, en blocs noirs sur fond vert" loading="lazy" decoding="async"></picture></a></figure>
-      <div class="side">
-        <p class="cap">Le gabarit long format, éprouvé sur un portrait de Jolagreen23.</p>
-        <ul class="sw" aria-label="Palette du projet">
-          <li style="--c:#AFFF46;--tc:#101010">Vert acide<b>#AFFF46</b></li>
-          <li style="--c:#222222">Anthracite<b>#222222</b></li>
-          <li style="--c:#000000">Noir<b>#000000</b></li>
-        </ul>
-      </div>
-      <p class="fo"><span><b>15</b></span><span>UX UI</span></p>
-      <span class="stk round" style="--sw:21%;--r:8deg;top:41%;right:9%"><picture><source type="image/avif" srcset="assets/img/sticker-noise-portrait-580.avif 580w" sizes="160px"><img src="assets/img/sticker-noise-portrait-580.png" srcset="assets/img/sticker-noise-portrait-580.png 580w" sizes="160px" width="580" height="580" alt="" loading="lazy" decoding="async"></picture></span>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="running" data-halo="#5a6672 #2f5bd0" data-folio="p.16" aria-labelledby="t-rn">
-  <div class="sp rn">
-    <div class="pg">
-      <p class="rh"><span>N°01 / Portfolio</span><span>.Concept</span></p>
-      <p class="rub">Concept d'application mobile</p>
-      <h2 class="d" id="t-rn"><span>App de</span><span>running</span></h2>
-      <p class="lead">Mon terrain d'essai pour comprendre comment fonctionne un écran de téléphone.</p>
-      <div class="body cols-2 drop">
-        <p>Je voulais décou&shy;vrir l'affi&shy;chage mobile et m'en&shy;traîner au <strong>proto&shy;ty&shy;page</strong> et à l'<strong>auto layout</strong> sur Figma. L'appli&shy;ca&shy;tion accueille avec une question simple, «&nbsp;Prêt pour un p'tit footing&nbsp;?&nbsp;», puis affiche pas, calories et forme.</p>
-        <p>Un deuxième écran prépare la course du jour et signale la canicule&nbsp;; le profil reste sobre. En le construisant, j'ai mesuré la difficulté du mobile. Sur un si petit écran, chaque choix d'<strong>UX et d'UI</strong> compte, et j'avais besoin de l'apprendre.</p>
-      </div>
-      <p class="xq">J'ai compris à quel point le mobile est complexe.</p>
-      <ul class="sw" aria-label="Palette du projet">
-        <li style="--c:#5275D4">Bleu<b>#5275D4</b></li>
-        <li style="--c:#000000">Noir<b>#000000</b></li>
-        <li style="--c:#797979">Gris<b>#797979</b></li>
-      </ul>
-      <p class="fo"><span><b>16</b></span><span>App de running</span></p>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>UI et prototypage</span><span>Projet d'école</span></p>
-      <figure><div class="phone"><a class="zoom" href="assets/img/running-iphone-1-640.jpg" data-hd="assets/img/running-iphone-1-640.avif" aria-label="Agrandir : Écran d'accueil&nbsp;: pas, calories, sommeil et une carte pour créer son programme"><picture><source type="image/avif" srcset="assets/img/running-iphone-1-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 70vw, 14vw"><img src="assets/img/running-iphone-1-640.jpg" srcset="assets/img/running-iphone-1-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 70vw, 14vw" width="640" height="1392" alt="Écran d'accueil&nbsp;: pas, calories, sommeil et une carte pour créer son programme" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">01 / Accueil</figcaption></figure>
-      <figure><div class="phone"><a class="zoom" href="assets/img/running-iphone-2-640.jpg" data-hd="assets/img/running-iphone-2-640.avif" aria-label="Agrandir : Écran de la course du jour avec les statistiques de la veille et une alerte canicule"><picture><source type="image/avif" srcset="assets/img/running-iphone-2-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 70vw, 14vw"><img src="assets/img/running-iphone-2-640.jpg" srcset="assets/img/running-iphone-2-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 70vw, 14vw" width="640" height="1392" alt="Écran de la course du jour avec les statistiques de la veille et une alerte canicule" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">02 / Course du jour</figcaption></figure>
-      <figure><div class="phone"><a class="zoom" href="assets/img/running-iphone-3-640.jpg" data-hd="assets/img/running-iphone-3-640.avif" aria-label="Agrandir : Écran de profil&nbsp;: confidentialité, appareils et notifications"><picture><source type="image/avif" srcset="assets/img/running-iphone-3-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 70vw, 14vw"><img src="assets/img/running-iphone-3-640.jpg" srcset="assets/img/running-iphone-3-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 70vw, 14vw" width="640" height="1392" alt="Écran de profil&nbsp;: confidentialité, appareils et notifications" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">03 / Profil</figcaption></figure>
-      <p class="fo"><span><b>17</b></span><span>UX UI</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="identite" data-halo="#2a3f9a #6d675e" data-folio="p.18" aria-labelledby="t-id">
-  <div class="sp id">
-    <div class="pg">
-      <p class="rh"><span>Identité visuelle</span><span>Projet d'école, 2025-2026</span></p>
-      <h2 class="d" id="t-id"><span>D'un nom</span><span>à un logo</span></h2>
-      <p class="lead">Les deux «&nbsp;l&nbsp;» de Guillemot deviennent des touches de piano.</p>
-      <p class="body drop">Le prénom en italique apporte le <strong>mouvement</strong>. Le nom, en lettres droites et lourdes, pose une base <strong>stable et lisible</strong>. Les touches rappellent le beatmaking. Le bleu, seul, tient tout l'ensemble, du logo complet au symbole.</p>
-      <div class="final"><picture><source type="image/avif" srcset="assets/img/piv-logo.avif" sizes="300px"><img src="assets/img/piv-logo.jpg" srcset="assets/img/piv-logo.jpg" sizes="300px" width="867" height="208" alt="Logo final&nbsp;: Guillemot en capitales bleues, yoan en italique, les deux L en touches de piano" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/img/piv-symbole.avif" sizes="60px"><img src="assets/img/piv-symbole.jpg" srcset="assets/img/piv-symbole.jpg" sizes="60px" width="167" height="183" alt="Symbole&nbsp;: les lettres ill en touches de piano" loading="lazy" decoding="async"></picture></div>
-      <div class="spec">
-        <ul class="sw" aria-label="Couleur de l'identité"><li style="--c:#283583">Bleu<b>#283583</b></li></ul>
-        <p class="font">Police<span>Nimbus Sans Extd Black</span></p>
-      </div>
-      <p class="fo"><span><b>18</b></span><span>Identité</span></p>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>Trois planches de recherche</span><span>Six pistes</span></p>
-      <p class="rub">Recherches</p>
-      <div class="search">
-        <figure><div class="fig"><a class="zoom" href="assets/img/piv-r5.jpg" data-hd="assets/img/piv-r5.avif" aria-label="Agrandir : Recherche&nbsp;: monogramme YG manuscrit"><picture><source type="image/avif" srcset="assets/img/piv-r5.avif" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/piv-r5.jpg" srcset="assets/img/piv-r5.jpg" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="425" height="458" alt="Recherche&nbsp;: monogramme YG manuscrit" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">01 / Le monogramme</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/piv-r3.jpg" data-hd="assets/img/piv-r3.avif" aria-label="Agrandir : Recherche&nbsp;: signature en un seul trait"><picture><source type="image/avif" srcset="assets/img/piv-r3.avif" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/piv-r3.jpg" srcset="assets/img/piv-r3.jpg" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="283" height="267" alt="Recherche&nbsp;: signature en un seul trait" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">02 / La signature</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/piv-r4.jpg" data-hd="assets/img/piv-r4.avif" aria-label="Agrandir : Recherche&nbsp;: chevron épais et petit G"><picture><source type="image/avif" srcset="assets/img/piv-r4.avif" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/piv-r4.jpg" srcset="assets/img/piv-r4.jpg" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="267" height="267" alt="Recherche&nbsp;: chevron épais et petit G" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">03 / Le signe</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/piv-r6.jpg" data-hd="assets/img/piv-r6.avif" aria-label="Agrandir : Recherche&nbsp;: Y massif traversé par un G"><picture><source type="image/avif" srcset="assets/img/piv-r6.avif" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/piv-r6.jpg" srcset="assets/img/piv-r6.jpg" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="383" height="375" alt="Recherche&nbsp;: Y massif traversé par un G" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">04 / Le Y</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/piv-r2.jpg" data-hd="assets/img/piv-r2.avif" aria-label="Agrandir : Recherche&nbsp;: Yoan au-dessus de GUILLEMOT"><picture><source type="image/avif" srcset="assets/img/piv-r2.avif" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/piv-r2.jpg" srcset="assets/img/piv-r2.jpg" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="383" height="225" alt="Recherche&nbsp;: Yoan au-dessus de GUILLEMOT" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">05 / Le nom empilé</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/piv-r1.jpg" data-hd="assets/img/piv-r1.avif" aria-label="Agrandir : Recherche&nbsp;: Guillemot avec deux touches de piano sous les L"><picture><source type="image/avif" srcset="assets/img/piv-r1.avif" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/piv-r1.jpg" srcset="assets/img/piv-r1.jpg" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="550" height="183" alt="Recherche&nbsp;: Guillemot avec deux touches de piano sous les L" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">06 / La piste retenue</figcaption></figure>
-      </div>
-      <figure class="fig pick"><a class="zoom" href="assets/img/piv-p24-2000.jpg" data-hd="assets/img/piv-p24-2000.avif" aria-label="Agrandir : Trois médiators de guitare aux couleurs de l'identité, avec le logo et le symbole en touches de piano"><picture><source type="image/avif" srcset="assets/img/piv-p24-640.avif 640w, assets/img/piv-p24-1200.avif 1200w, assets/img/piv-p24-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 45vw"><img src="assets/img/piv-p24-1200.jpg" srcset="assets/img/piv-p24-640.jpg 640w, assets/img/piv-p24-1200.jpg 1200w, assets/img/piv-p24-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 45vw" width="2000" height="1413" alt="Trois médiators de guitare aux couleurs de l'identité, avec le logo et le symbole en touches de piano" loading="lazy" decoding="async"></picture></a></figure>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="concerts" data-halo="#7a1f1a #2f4a35" data-folio="p.20" aria-labelledby="t-mur">
-  <div class="sp mur">
-    <div class="pg">
-      <p class="rub">Concerts et cinéma / Photoshop</p>
-      <h2 class="d" id="t-mur"><span>Affiches</span></h2>
-      <p class="lead">Mon terrain d'entraînement sur Photo&shy;shop.</p>
-      <p class="body drop intro">Ces affiches m'ont servi à travailler les <strong>masques de fusion</strong>, les <strong>masques d'écrêtage</strong>, les fondus et les ombres.</p>
-      <div class="spread">
-        <p class="body">Pour les concerts, chaque artiste a son ambiance&nbsp;: une calli&shy;graphie pour Nono La Grinta à La Cigale, du rouge sur noir pour KLM à la Gaîté Lyrique, un vert profond pour Jola&shy;green23 à l'Olym&shy;pia, sans oublier La Mano 1.9. Côté cinéma, j'ai aussi imaginé une affiche pour le film Ame&shy;rican Gangster, montée en collage de journaux.</p>
-        <figure class="fig star"><a class="zoom" href="assets/img/affiche-crea-american-1200.jpg" data-hd="assets/img/affiche-crea-american-1200.avif" aria-label="Agrandir : Concept d'affiche pour le film American Gangster, en collage de journaux"><picture><source type="image/avif" srcset="assets/img/affiche-crea-american-640.avif 640w, assets/img/affiche-crea-american-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw"><img src="assets/img/affiche-crea-american-1200.jpg" srcset="assets/img/affiche-crea-american-640.jpg 640w, assets/img/affiche-crea-american-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw" width="1200" height="1697" alt="Concept d'affiche pour le film American Gangster, en collage de journaux" loading="lazy" decoding="async"></picture></a></figure>
-      </div>
-      <p class="fo"><span><b>20</b></span><span>Affiches</span></p>
-    </div>
-    <div class="pg">
-      <figure class="fig"><a class="zoom" href="assets/img/affiche-klm-1200.jpg" data-hd="assets/img/affiche-klm-1200.avif" aria-label="Agrandir : Affiche KLM à la Gaîté Lyrique, rouge sur noir"><picture><source type="image/avif" srcset="assets/img/affiche-klm-640.avif 640w, assets/img/affiche-klm-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw"><img src="assets/img/affiche-klm-1200.jpg" srcset="assets/img/affiche-klm-640.jpg 640w, assets/img/affiche-klm-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw" width="1200" height="1697" alt="Affiche KLM à la Gaîté Lyrique, rouge sur noir" loading="lazy" decoding="async"></picture></a></figure>
-      <figure class="fig"><a class="zoom" href="assets/img/affiche-jolagreen-2000.jpg" data-hd="assets/img/affiche-jolagreen-2000.avif" aria-label="Agrandir : Affiche Jolagreen23 à l'Olympia, vert profond"><picture><source type="image/avif" srcset="assets/img/affiche-jolagreen-640.avif 640w, assets/img/affiche-jolagreen-1200.avif 1200w, assets/img/affiche-jolagreen-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw"><img src="assets/img/affiche-jolagreen-1200.jpg" srcset="assets/img/affiche-jolagreen-640.jpg 640w, assets/img/affiche-jolagreen-1200.jpg 1200w, assets/img/affiche-jolagreen-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw" width="2000" height="2829" alt="Affiche Jolagreen23 à l'Olympia, vert profond" loading="lazy" decoding="async"></picture></a></figure>
-      <figure class="fig"><a class="zoom" href="assets/img/affiche-lamano-1200.jpg" data-hd="assets/img/affiche-lamano-1200.avif" aria-label="Agrandir : Affiche La Mano 1.9"><picture><source type="image/avif" srcset="assets/img/affiche-lamano-640.avif 640w, assets/img/affiche-lamano-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw"><img src="assets/img/affiche-lamano-1200.jpg" srcset="assets/img/affiche-lamano-640.jpg 640w, assets/img/affiche-lamano-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw" width="1200" height="1697" alt="Affiche La Mano 1.9" loading="lazy" decoding="async"></picture></a></figure>
-      <figure class="fig"><a class="zoom" href="assets/img/affiche-nono-la-grinta-1200.jpg" data-hd="assets/img/affiche-nono-la-grinta-1200.avif" aria-label="Agrandir : Affiche Nono La Grinta à La Cigale, calligraphie blanche sur photo de nuit"><picture><source type="image/avif" srcset="assets/img/affiche-nono-la-grinta-640.avif 640w, assets/img/affiche-nono-la-grinta-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw"><img src="assets/img/affiche-nono-la-grinta-1200.jpg" srcset="assets/img/affiche-nono-la-grinta-640.jpg 640w, assets/img/affiche-nono-la-grinta-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 22vw" width="1200" height="1697" alt="Affiche Nono La Grinta à La Cigale, calligraphie blanche sur photo de nuit" loading="lazy" decoding="async"></picture></a></figure>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="x3000" data-halo="#3b4a66 #2b3550" data-folio="p.22" aria-labelledby="t-x3">
-  <div class="sp x3">
-    <div class="pg">
-      <figure class="fig top"><a class="zoom" href="assets/img/3x1000-mingo30-1200.jpg" data-hd="assets/img/3x1000-mingo30-1200.avif" aria-label="Agrandir : Mingo30 photographié de nuit devant le titre 3x1000 en capitales géantes"><picture><source type="image/avif" srcset="assets/img/3x1000-mingo30-640.avif 640w, assets/img/3x1000-mingo30-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 46vw"><img src="assets/img/3x1000-mingo30-1200.jpg" srcset="assets/img/3x1000-mingo30-640.jpg 640w, assets/img/3x1000-mingo30-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 46vw" width="1200" height="900" alt="Mingo30 photographié de nuit devant le titre 3x1000 en capitales géantes" loading="lazy" decoding="async"></picture></a></figure>
-      <div class="low">
-        <p class="rub">Photo, retouche et prod / Lightroom, Photoshop</p>
-        <h2 class="d" id="t-x3"><span>3x1000</span></h2>
-        <div class="body cols-2 drop">
-          <p>Pour «&nbsp;3x1000&nbsp;», j'ai photographié <strong>RD92, Venom CZ et Min&shy;go30</strong> de nuit, en lumière froide. J'ai ensuite retouché toutes les images sur Light&shy;room, avant de passer sur Photo&shy;shop.</p>
-          <p>Détourages, détails et texte&nbsp;: «&nbsp;3x1000&nbsp;» s'écrit en capitales géantes, et les artistes passent devant les lettres. Et <strong>la prod du son est aussi de moi</strong>, faite à deux avec un autre beat&shy;maker.</p>
-        </div>
-      </div>
-      <p class="fo"><span><b>22</b></span><span>3x1000</span></p>
-    </div>
-    <div class="pg">
-      <figure class="fig top"><a class="zoom" href="assets/img/3x1000-rd92-1200.jpg" data-hd="assets/img/3x1000-rd92-1200.avif" aria-label="Agrandir : RD92 photographié de nuit devant le titre 3x1000 en capitales géantes"><picture><source type="image/avif" srcset="assets/img/3x1000-rd92-640.avif 640w, assets/img/3x1000-rd92-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 46vw"><img src="assets/img/3x1000-rd92-1200.jpg" srcset="assets/img/3x1000-rd92-640.jpg 640w, assets/img/3x1000-rd92-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 46vw" width="1200" height="900" alt="RD92 photographié de nuit devant le titre 3x1000 en capitales géantes" loading="lazy" decoding="async"></picture></a></figure>
-      <div class="low">
-        <div class="more">
-          <figure class="fig"><a class="zoom" href="assets/img/3x1000-venord-1200.jpg" data-hd="assets/img/3x1000-venord-1200.avif" aria-label="Agrandir : Venom CZ photographié de nuit devant le titre 3x1000 en capitales géantes"><picture><source type="image/avif" srcset="assets/img/3x1000-venord-640.avif 640w, assets/img/3x1000-venord-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 32vw, 14vw"><img src="assets/img/3x1000-venord-1200.jpg" srcset="assets/img/3x1000-venord-640.jpg 640w, assets/img/3x1000-venord-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 32vw, 14vw" width="1200" height="900" alt="Venom CZ photographié de nuit devant le titre 3x1000 en capitales géantes" loading="lazy" decoding="async"></picture></a></figure>
-          <figure class="fig"><a class="zoom" href="assets/img/autres-rdneige-1200.jpg" data-hd="assets/img/autres-rdneige-1200.avif" aria-label="Agrandir : RD92 dans la neige"><picture><source type="image/avif" srcset="assets/img/autres-rdneige-640.avif 640w, assets/img/autres-rdneige-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 32vw, 14vw"><img src="assets/img/autres-rdneige-1200.jpg" srcset="assets/img/autres-rdneige-640.jpg 640w, assets/img/autres-rdneige-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 32vw, 14vw" width="1200" height="900" alt="RD92 dans la neige" loading="lazy" decoding="async"></picture></a></figure>
-          <figure class="fig"><a class="zoom" href="assets/img/autres-rdmarvel-1200.jpg" data-hd="assets/img/autres-rdmarvel-1200.avif" aria-label="Agrandir : RD92 glissé dans une planche de comics Marvel"><picture><source type="image/avif" srcset="assets/img/autres-rdmarvel-640.avif 640w, assets/img/autres-rdmarvel-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 32vw, 14vw"><img src="assets/img/autres-rdmarvel-1200.jpg" srcset="assets/img/autres-rdmarvel-640.jpg 640w, assets/img/autres-rdmarvel-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 32vw, 14vw" width="1200" height="1600" alt="RD92 glissé dans une planche de comics Marvel" loading="lazy" decoding="async"></picture></a></figure>
-        </div>
-        <p class="cap">Venom CZ, puis RD92 dans la neige et dans une planche Marvel, d'après une photo de @js.production29. Cliquez sur une image pour l'agrandir.</p>
-      </div>
-      <p class="fo"><span><b>23</b></span><span>Photo</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="expositions" data-halo="#3f5a48 #6e5570" data-folio="p.24" aria-labelledby="t-ex">
-  <div class="sp ex">
-    <div class="pg">
-      <figure class="fig"><a class="zoom" href="assets/img/mockup-david-2000.jpg" data-hd="assets/img/mockup-david-2000.avif" aria-label="Agrandir : Affiche David en situation, dans un abribus en ville"><picture><source type="image/avif" srcset="assets/img/mockup-david-640.avif 640w, assets/img/mockup-david-1200.avif 1200w, assets/img/mockup-david-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 46vw"><img src="assets/img/mockup-david-1200.jpg" srcset="assets/img/mockup-david-640.jpg 640w, assets/img/mockup-david-1200.jpg 1200w, assets/img/mockup-david-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 46vw" width="2000" height="1390" alt="Affiche David en situation, dans un abribus en ville" loading="lazy" decoding="async"></picture></a></figure>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>Affiches d'exposition</span><span>InDesign</span></p>
-      <p class="rub">Affiches culturelles</p>
-      <h2 class="serif" id="t-ex">Orchidaceae, <i>David</i> et Picasso</h2>
-      <div class="body cols-2 drop">
-        <p>Pour David, je me suis inspiré de près des <strong>vraies affiches du Louvre</strong>&nbsp;: le tableau au premier plan, soutenu par une compo&shy;si&shy;tion typo&shy;gra&shy;phique. J'ai ensuite prolongé l'exercice avec Picasso.</p>
-        <p>Les orchidées, c'était surtout un entraînement à la <strong>mise en page et à la typo&shy;gra&shy;phie</strong>. Toutes ces affiches ont été réalisées sur In&shy;Design. Ce sont des exercices, sans lien avec le musée.</p>
-      </div>
-      <div class="wall">
-        <figure><div class="fig"><a class="zoom" href="assets/img/affiche-orchidee-640.jpg" data-hd="assets/img/affiche-orchidee-640.avif" aria-label="Agrandir : Affiche Orchidaceae, première version"><picture><source type="image/avif" srcset="assets/img/affiche-orchidee-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/affiche-orchidee-640.jpg" srcset="assets/img/affiche-orchidee-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="640" height="904" alt="Affiche Orchidaceae, première version" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Orchidaceae, A</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/affiche-david-595.jpg" data-hd="assets/img/affiche-david-595.avif" aria-label="Agrandir : Affiche David, Bonaparte franchissant les Alpes"><picture><source type="image/avif" srcset="assets/img/affiche-david-595.avif 595w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/affiche-david-595.jpg" srcset="assets/img/affiche-david-595.jpg 595w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="595" height="841" alt="Affiche David, Bonaparte franchissant les Alpes" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">David, A</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/affiche-picasso-595.jpg" data-hd="assets/img/affiche-picasso-595.avif" aria-label="Agrandir : Affiche Picasso, première version"><picture><source type="image/avif" srcset="assets/img/affiche-picasso-595.avif 595w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/affiche-picasso-595.jpg" srcset="assets/img/affiche-picasso-595.jpg 595w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="595" height="841" alt="Affiche Picasso, première version" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Picasso, A</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/affiche-orchidee-1-640.jpg" data-hd="assets/img/affiche-orchidee-1-640.avif" aria-label="Agrandir : Affiche Orchidaceae, seconde version"><picture><source type="image/avif" srcset="assets/img/affiche-orchidee-1-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/affiche-orchidee-1-640.jpg" srcset="assets/img/affiche-orchidee-1-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="640" height="904" alt="Affiche Orchidaceae, seconde version" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Orchidaceae, B</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/affiche-david-2-595.jpg" data-hd="assets/img/affiche-david-2-595.avif" aria-label="Agrandir : Affiche David, cadrage portrait"><picture><source type="image/avif" srcset="assets/img/affiche-david-2-595.avif 595w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/affiche-david-2-595.jpg" srcset="assets/img/affiche-david-2-595.jpg 595w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="595" height="841" alt="Affiche David, cadrage portrait" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">David, B</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/affiche-picasso-2-595.jpg" data-hd="assets/img/affiche-picasso-2-595.avif" aria-label="Agrandir : Affiche Picasso, version verticale"><picture><source type="image/avif" srcset="assets/img/affiche-picasso-2-595.avif 595w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw"><img src="assets/img/affiche-picasso-2-595.jpg" srcset="assets/img/affiche-picasso-2-595.jpg 595w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 12vw" width="595" height="841" alt="Affiche Picasso, version verticale" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Picasso, B</figcaption></figure>
-      </div>
-      <p class="fo"><span><b>25</b></span><span>Direction artistique</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="heinfo" data-halo="#a9b222 #55601a" data-folio="p.26" aria-labelledby="t-hf">
-  <div class="sp hf">
-    <div class="pg">
-      <p class="rh"><span>Média personnel, en cours</span><span>Reels, TikTok, Shorts</span></p>
-      <h2 class="d brand" id="t-hf"><span>(hein)fo</span></h2>
-      <p class="lead">L'info avec un grand HEIN&nbsp;?</p>
-      <div class="body cols-2 drop">
-        <p>Souvent, l'info est trop longue, anxiogène ou floue. (hein)fo prend une vraie question du quotidien, comme «&nbsp;pourquoi les chats retombent sur leurs pattes&nbsp;?&nbsp;», et y répond en <strong>à peine plus d'une minute</strong>, avec une vidéo animée et sourcée.</p>
-        <p>Quatre rubriques, une idée par plan, des faits vérifiés. Tout est fait de bout en bout&nbsp;: sujets, écriture, <strong>identité jaune et noir</strong>, montage, miniatures. Des work&shy;flows construits avec Claude Code tiennent le rythme de publi&shy;ca&shy;tion.</p>
-      </div>
-      <div class="shorts">
-        <figure class="fig"><a class="zoom" href="assets/img/heinfo-short-chiffres-640.jpg" data-hd="assets/img/heinfo-short-chiffres-640.avif" aria-label="Agrandir : Extrait de short&nbsp;: 9 femmes sur 10"><picture><source type="image/avif" srcset="assets/img/heinfo-short-chiffres-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 11vw"><img src="assets/img/heinfo-short-chiffres-640.jpg" srcset="assets/img/heinfo-short-chiffres-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 11vw" width="640" height="1137" alt="Extrait de short&nbsp;: 9 femmes sur 10" loading="lazy" decoding="async"></picture></a></figure>
-        <figure class="fig"><a class="zoom" href="assets/img/heinfo-short-coca-cola-640.jpg" data-hd="assets/img/heinfo-short-coca-cola-640.avif" aria-label="Agrandir : Extrait de short sur les débuts de Coca-Cola"><picture><source type="image/avif" srcset="assets/img/heinfo-short-coca-cola-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 11vw"><img src="assets/img/heinfo-short-coca-cola-640.jpg" srcset="assets/img/heinfo-short-coca-cola-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 11vw" width="640" height="1137" alt="Extrait de short sur les débuts de Coca-Cola" loading="lazy" decoding="async"></picture></a></figure>
-        <figure class="fig"><a class="zoom" href="assets/img/heinfo-short-sommeil-640.jpg" data-hd="assets/img/heinfo-short-sommeil-640.avif" aria-label="Agrandir : Extrait de short sur le sommeil"><picture><source type="image/avif" srcset="assets/img/heinfo-short-sommeil-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 11vw"><img src="assets/img/heinfo-short-sommeil-640.jpg" srcset="assets/img/heinfo-short-sommeil-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 30vw, 11vw" width="640" height="1137" alt="Extrait de short sur le sommeil" loading="lazy" decoding="async"></picture></a></figure>
-      </div>
-      <p class="fo"><span><b>26</b></span><span>(hein)fo</span></p>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>Le carrousel de lancement</span><span>4 sur 6</span></p>
-      <div class="slides">
-        <figure class="fig"><a class="zoom" href="assets/img/heinfo-carrousel-1-intro-640.jpg" data-hd="assets/img/heinfo-carrousel-1-intro-640.avif" aria-label="Agrandir : Carrousel, slide 1&nbsp;: C'est quoi (hein)fo ?"><picture><source type="image/avif" srcset="assets/img/heinfo-carrousel-1-intro-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw"><img src="assets/img/heinfo-carrousel-1-intro-640.jpg" srcset="assets/img/heinfo-carrousel-1-intro-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw" width="640" height="800" alt="Carrousel, slide 1&nbsp;: C'est quoi (hein)fo ?" loading="lazy" decoding="async"></picture></a></figure>
-        <figure class="fig"><a class="zoom" href="assets/img/heinfo-carrousel-2-constat-640.jpg" data-hd="assets/img/heinfo-carrousel-2-constat-640.avif" aria-label="Agrandir : Slide 2&nbsp;: l'info est souvent trop longue, anxiogène ou floue"><picture><source type="image/avif" srcset="assets/img/heinfo-carrousel-2-constat-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw"><img src="assets/img/heinfo-carrousel-2-constat-640.jpg" srcset="assets/img/heinfo-carrousel-2-constat-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw" width="640" height="800" alt="Slide 2&nbsp;: l'info est souvent trop longue, anxiogène ou floue" loading="lazy" decoding="async"></picture></a></figure>
-        <figure class="fig"><a class="zoom" href="assets/img/heinfo-carrousel-3-format-640.jpg" data-hd="assets/img/heinfo-carrousel-3-format-640.avif" aria-label="Agrandir : Slide 3&nbsp;: une question du quotidien, une vidéo animée"><picture><source type="image/avif" srcset="assets/img/heinfo-carrousel-3-format-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw"><img src="assets/img/heinfo-carrousel-3-format-640.jpg" srcset="assets/img/heinfo-carrousel-3-format-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw" width="640" height="800" alt="Slide 3&nbsp;: une question du quotidien, une vidéo animée" loading="lazy" decoding="async"></picture></a></figure>
-        <figure class="fig"><a class="zoom" href="assets/img/heinfo-carrousel-4-methode-640.jpg" data-hd="assets/img/heinfo-carrousel-4-methode-640.avif" aria-label="Agrandir : Slide 4&nbsp;: la méthode, zéro blabla et des faits vérifiés"><picture><source type="image/avif" srcset="assets/img/heinfo-carrousel-4-methode-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw"><img src="assets/img/heinfo-carrousel-4-methode-640.jpg" srcset="assets/img/heinfo-carrousel-4-methode-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 45vw, 18vw" width="640" height="800" alt="Slide 4&nbsp;: la méthode, zéro blabla et des faits vérifiés" loading="lazy" decoding="async"></picture></a></figure>
-      </div>
-      <p class="links"><a href="https://www.youtube.com/@hein.f0" rel="noopener" target="_blank">YouTube</a><a href="https://www.tiktok.com/@hein.fo" rel="noopener" target="_blank">TikTok</a><a href="https://www.instagram.com/hein.f0/" rel="noopener" target="_blank">Instagram</a></p>
-      <p class="fo"><span><b>27</b></span><span>Médias</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="recul" data-halo="#8a6a50 #b84a26" data-folio="p.28" aria-labelledby="t-rc">
-  <div class="sp rc">
-    <div class="pg">
-      <p class="rh"><span>Chaîne YouTube en équipe</span><span>2026</span></p>
-      <p class="rub">Direction éditoriale / Projet de groupe</p>
-      <h2 class="d brand" id="t-rc"><span>reCUL</span></h2>
-      <p class="lead">Une chaîne YouTube pour parler des tabous, avec un ton drôle et des explications sourcées.</p>
-      <div class="body drop">
-        <p>Avant tout tournage, l'équipe a passé au crible les chaînes déjà présentes, CharlesCO, <span class="np">BelindaSTB</span> ou CRU, pour trouver un <strong>angle propre</strong>&nbsp;: un ton spontané, des explications sérieuses.</p>
-        <p>Côté direction éditoriale&nbsp;: concept, stratégie de publi&shy;ca&shy;tion, production et <strong>jingle d'ouverture</strong>, composé sur FL Studio. La charte mêle collage pop et magazine underground, orange saturé, rose néon et jaune sur un beige crème.</p>
-      </div>
-      <div class="clips">
-        <figure><div class="fig"><a class="zoom" href="assets/img/recul-mini.jpg" data-hd="assets/img/recul-mini.avif" aria-label="Agrandir : Miniature de la première vidéo, Post-nut clarity, en collage"><picture><source type="image/avif" srcset="assets/img/recul-mini.avif" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw"><img src="assets/img/recul-mini.jpg" srcset="assets/img/recul-mini.jpg" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw" width="753" height="420" alt="Miniature de la première vidéo, Post-nut clarity, en collage" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">La miniature de la première vidéo</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/recul-jingle-640.jpg" data-hd="assets/img/recul-jingle-640.avif" aria-label="Agrandir : Image du jingle animé de reCUL"><picture><source type="image/avif" srcset="assets/img/recul-jingle-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw"><img src="assets/img/recul-jingle-640.jpg" srcset="assets/img/recul-jingle-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw" width="640" height="360" alt="Image du jingle animé de reCUL" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Le jingle, FL Studio et CapCut</figcaption></figure>
-      </div>
-      <p class="fo"><span><b>28</b></span><span>reCUL</span></p>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>Extraits du dossier de stratégie</span><span>55 pages</span></p>
-      <figure class="fig land"><a class="zoom" href="assets/img/recul-land-1600.jpg" data-hd="assets/img/recul-land-1600.avif" aria-label="Agrandir : Landing page de reCUL&nbsp;: le média qui parle de sexe sans détour"><picture><source type="image/avif" srcset="assets/img/recul-land-1200.avif 1200w, assets/img/recul-land-1600.avif 1600w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 40vw"><img src="assets/img/recul-land-1200.jpg" srcset="assets/img/recul-land-1200.jpg 1200w, assets/img/recul-land-1600.jpg 1600w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 40vw" width="1600" height="799" alt="Landing page de reCUL&nbsp;: le média qui parle de sexe sans détour" loading="lazy" decoding="async"></picture></a></figure>
-      <div class="chart">
-        <figure><div class="fig"><a class="zoom" href="assets/img/recul-p34-2000.jpg" data-hd="assets/img/recul-p34-2000.avif" aria-label="Agrandir : Le logo reCUL&nbsp;: une bouche ouverte et le mot en orange"><picture><source type="image/avif" srcset="assets/img/recul-p34-1200.avif 1200w, assets/img/recul-p34-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw"><img src="assets/img/recul-p34-1200.jpg" srcset="assets/img/recul-p34-1200.jpg 1200w, assets/img/recul-p34-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw" width="2000" height="1413" alt="Le logo reCUL&nbsp;: une bouche ouverte et le mot en orange" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Le logo</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/recul-p27-2000.jpg" data-hd="assets/img/recul-p27-2000.avif" aria-label="Agrandir : La palette&nbsp;: orange, jaune, rose, noir et blanc"><picture><source type="image/avif" srcset="assets/img/recul-p27-1200.avif 1200w, assets/img/recul-p27-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw"><img src="assets/img/recul-p27-1200.jpg" srcset="assets/img/recul-p27-1200.jpg 1200w, assets/img/recul-p27-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw" width="2000" height="1413" alt="La palette&nbsp;: orange, jaune, rose, noir et blanc" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">La palette</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/recul-p31-2000.jpg" data-hd="assets/img/recul-p31-2000.avif" aria-label="Agrandir : Typographie des titres&nbsp;: Le Murmure"><picture><source type="image/avif" srcset="assets/img/recul-p31-1200.avif 1200w, assets/img/recul-p31-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw"><img src="assets/img/recul-p31-1200.jpg" srcset="assets/img/recul-p31-1200.jpg 1200w, assets/img/recul-p31-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw" width="2000" height="1413" alt="Typographie des titres&nbsp;: Le Murmure" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Titres, Le Murmure</figcaption></figure>
-        <figure><div class="fig"><a class="zoom" href="assets/img/recul-p33-2000.jpg" data-hd="assets/img/recul-p33-2000.avif" aria-label="Agrandir : Typographie du logo&nbsp;: Double Bass"><picture><source type="image/avif" srcset="assets/img/recul-p33-1200.avif 1200w, assets/img/recul-p33-2000.avif 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw"><img src="assets/img/recul-p33-1200.jpg" srcset="assets/img/recul-p33-1200.jpg 1200w, assets/img/recul-p33-2000.jpg 2000w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 48vw, 20vw" width="2000" height="1413" alt="Typographie du logo&nbsp;: Double Bass" loading="lazy" decoding="async"></picture></a></div><figcaption class="cap">Logo, Double Bass</figcaption></figure>
-      </div>
-      <p class="links"><a href="assets/docs/dossier-strategie-recul.pdf" download>Le dossier, PDF 13 Mo</a><a href="https://www.youtube.com/@reCUUUL" rel="noopener" target="_blank">La chaîne</a></p>
-      <p class="fo"><span><b>29</b></span><span>Médias</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="beatmaking" data-halo="#7a2a1c #4a342c" data-folio="p.30" aria-labelledby="t-bm">
-  <div class="sp bm">
-    <div class="pg">
-      <p class="rh"><span>Beatmaking</span><span>FL Studio</span></p>
-      <h2 class="d" id="t-bm"><small>Prod.</small><span>Jaya</span></h2>
-      <p class="lead">Sous le nom de Jaya, des instrus produites pour des rappeurs de l'entourage.</p>
-      <p class="body drop">Tout se fait sur FL Studio, <strong>de la première boucle au mix final</strong>. Trois titres sont sortis sur YouTube, chez les artistes eux-mêmes ou sur ShadesFrance, toujours crédités prod. Jaya. La même oreille sert ailleurs&nbsp;: le jingle de reCUL vient de là.</p>
-      <ul class="facts">
-        <li><b>Logiciel</b><span>FL Studio</span></li>
-        <li><b>Artistes</b><span>410, RD92</span></li>
-        <li><b>Rôle</b><span>Composition, arrangement, mix</span></li>
-        <li><b>Diffusion</b><span>YouTube et ShadesFrance</span></li>
-      </ul>
-      <p class="links"><a href="https://www.youtube.com/@jaya27z" rel="noopener" target="_blank">La chaîne de prods</a><a href="https://www.instagram.com/jaya7prod/" rel="noopener" target="_blank">@jaya7prod</a></p>
-      <p class="fo"><span><b>30</b></span><span>Beatmaking</span></p>
-    </div>
-    <div class="pg">
-      <p class="rh"><span>Face A, face B</span><span>Trois titres</span></p>
-      <article class="track">
-        <figure class="fig"><a class="zoom" href="assets/img/beatmaking-cover-410-alice-447.jpg" data-hd="assets/img/beatmaking-cover-410-alice-447.avif" aria-label="Agrandir : Pochette de 410, Alice"><picture><source type="image/avif" srcset="assets/img/beatmaking-cover-410-alice-447.avif 447w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 34vw, 14vw"><img src="assets/img/beatmaking-cover-410-alice-447.jpg" srcset="assets/img/beatmaking-cover-410-alice-447.jpg 447w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 34vw, 14vw" width="447" height="447" alt="Pochette de 410, Alice" loading="lazy" decoding="async"></picture></a></figure>
-        <div><p class="side">A1</p><h3>410, Alice</h3><p class="cap">Artiste 410 / Production Jaya<br>Sorti sur la chaîne YouTube de 410.</p><p class="links"><a href="https://youtu.be/jeEWpavIjIk" rel="noopener" target="_blank">Écouter</a></p></div>
-      </article>
-      <article class="track">
-        <figure class="fig"><a class="zoom" href="assets/img/beatmaking-cover-410-2-cartouches-447.jpg" data-hd="assets/img/beatmaking-cover-410-2-cartouches-447.avif" aria-label="Agrandir : Pochette de 410, 2 cartouches"><picture><source type="image/avif" srcset="assets/img/beatmaking-cover-410-2-cartouches-447.avif 447w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 34vw, 14vw"><img src="assets/img/beatmaking-cover-410-2-cartouches-447.jpg" srcset="assets/img/beatmaking-cover-410-2-cartouches-447.jpg 447w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 34vw, 14vw" width="447" height="447" alt="Pochette de 410, 2 cartouches" loading="lazy" decoding="async"></picture></a></figure>
-        <div><p class="side">A2</p><h3>410, 2 cartouches</h3><p class="cap">Artiste 410 / Production Jaya<br>Sorti sur ShadesFrance, crédité prod. Jaya.</p><p class="links"><a href="https://youtu.be/x4hcXuxJpxc" rel="noopener" target="_blank">Écouter</a></p></div>
-      </article>
-      <article class="track">
-        <figure class="fig"><a class="zoom" href="assets/img/beatmaking-cover-rd92-moonknight-640.jpg" data-hd="assets/img/beatmaking-cover-rd92-moonknight-640.avif" aria-label="Agrandir : Pochette de RD92, MOONKNIGHT"><picture><source type="image/avif" srcset="assets/img/beatmaking-cover-rd92-moonknight-640.avif 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 34vw, 14vw"><img src="assets/img/beatmaking-cover-rd92-moonknight-640.jpg" srcset="assets/img/beatmaking-cover-rd92-moonknight-640.jpg 640w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 34vw, 14vw" width="640" height="640" alt="Pochette de RD92, MOONKNIGHT" loading="lazy" decoding="async"></picture></a></figure>
-        <div><p class="side">B1</p><h3>RD92, Moonknight</h3><p class="cap">Artiste RD92 / Production Jaya<br>Sorti sur la chaîne YouTube de RD92.</p><p class="links"><a href="https://youtu.be/_1Bugq9SPG0" rel="noopener" target="_blank">Écouter</a></p></div>
-      </article>
-      <p class="fo"><span><b>31</b></span><span>Son</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="s cover book fermer" id="parcours" data-halo="#6d655a #6d655a" data-halo-verso="#33312f #1f5552" data-folio="p.32" data-etat="avant" aria-labelledby="t-pc">
-  <span class="snap a" aria-hidden="true"></span>
-  <span class="snap b" id="quatrieme" aria-hidden="true"></span>
-  <div class="stage"><div class="sheet">
-  <div class="sp pc">
-    <div class="pg">
-      <p class="rh"><span>Entretien</span><span>Parcours</span></p>
-      <p class="quote">22 ans, deux années de droit, puis un changement de cap assumé vers le design.</p>
-      <div class="body drop">
-        <p>Aujourd'hui en <strong>2e année de Bachelor Digital</strong> à Digital Campus Paris, option web design. Le fil conducteur&nbsp;: donner une identité à chaque création, en reliant le sens, l'esthétique et l'émotion.</p>
-        <p>Au quotidien, j'utilise Figma, Photo&shy;shop et Illus&shy;trator, ainsi que <strong>Claude Code</strong> pour proto&shy;typer en code et automa&shy;tiser les tâches répétitives.</p>
-        <p>En dehors des écrans, je compose des instrus sur FL Studio et je fais toujours de la <strong>callisthénie et du street workout</strong>. J'ai aussi fait du karaté en compétition et obtenu ma <strong>ceinture noire</strong>. Des disciplines qui demandent autant de patience que de précision.</p>
-      </div>
-      <ul class="cv skills">
-        <li style="grid-template-columns:1fr;border:0"><h3>Compétences</h3></li>
-        <li><b>UX UI</b><span>Recherche utilisateur, personas, architecture de l'information, wireframes, prototypes interactifs sur Figma</span></li>
-        <li><b>Identité</b><span>Logos, chartes graphiques, affiches, retouche et détourage, photographie</span></li>
-        <li><b>Contenu</b><span>Formats verticaux, carrousels, miniatures, montage, écriture de scripts, production musicale</span></li>
-        <li><b>Code et IA</b><span>Intégration HTML et CSS, prototypage et automatisation de workflows avec Claude Code</span></li>
-      </ul>
-      <p class="fo"><span><b>32</b></span><span>Parcours</span></p>
-    </div>
-    <div class="pg recto">
-      <h2 class="d" id="t-pc"><span>Parcours</span></h2>
-      <ul class="cv">
-        <li style="grid-template-columns:1fr;border:0"><h3>Expériences</h3></li>
-        <li><b>2026</b><span>Community manager, veille et montage. Trend France, Paris</span></li>
-        <li><b>2026</b><span>Direction éditoriale de la chaîne reCUL. Digital Campus</span></li>
-        <li><b>2025</b><span>Scénario et son, film du concours Grand Angle et MAIF</span></li>
-        <li><b>2025</b><span>Reportage sur Yoyaku, cadrage et son</span></li>
-        <li><b>2024</b><span>Stage au service juridique. Daikin, Nanterre</span></li>
-        <li><b>2024</b><span>Stage en cabinet d'avocats. Maruani, Paris</span></li>
-      </ul>
-      <ul class="cv">
-        <li style="grid-template-columns:1fr;border:0"><h3>Formation</h3></li>
-        <li><b>2025</b><span>Bachelor Digital, web design, 2e année. Digital Campus, Paris</span></li>
-        <li><b>2022</b><span>Licence de droit, niveau L2. Université Paris Saclay</span></li>
-        <li><b>2022</b><span>Bac maths, maths expertes et SES, mention Bien</span></li>
-        <li><b>Outils</b><span>Figma, Photoshop, Illustrator, InDesign, Premiere Pro, Lightroom, CapCut, FL Studio, Claude Code</span></li>
-        <li><b>Langues</b><span>Français, anglais B2, allemand B1</span></li>
-      </ul>
-      <p class="fo"><span><b>33</b></span><span>Fin</span></p>
-    </div>
-    <div class="pg p-back verso">
-      <div class="photo"><picture><source type="image/avif" srcset="assets/img/portrait-dos-640.avif 640w, assets/img/portrait-dos-1200.avif 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 45vw"><img src="assets/img/portrait-dos-1200.jpg" srcset="assets/img/portrait-dos-640.jpg 640w, assets/img/portrait-dos-1200.jpg 1200w" sizes="(max-width:760px) or ((max-width:1100px) and (orientation:portrait)) 100vw, 45vw" width="1200" height="1696" alt="Yoan Guillemot de dos en doudoune noire devant un mur de parpaings, un portrait en couleur posé sur la silhouette, son nom en grandes capitales blanches en bas" loading="lazy" decoding="async"></picture></div>
-      <div class="info">
-        <p class="rub">Contact</p>
-        <h2 class="d">Un stage, une alternance, un projet&nbsp;?</h2>
-        <div class="row">
-          <a class="mail" href="mailto:yoangui809@gmail.com">yoangui809@gmail.com</a>
-          <p class="links">
-            <a href="assets/docs/cv-yoan-guillemot.pdf" download>Le CV</a>
-            <a href="https://www.instagram.com/jaya7prod/" rel="noopener" target="_blank">Instagram</a>
-            <a href="#couverture">Revenir au début</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-  </div></div>
-</section>
-
-</main>
-
-<footer class="colophon">
-  <p>Yoan Guillemot, portfolio N°01, Paris 2026. Composé en Anybody et Newsreader. <a href="mentions-legales.html">Mentions légales</a> / <a href="politique-confidentialite.html">Confidentialité</a></p>
-</footer>
+  </footer>
 </body>
 </html>
