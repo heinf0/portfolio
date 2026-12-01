@@ -5,14 +5,11 @@
 .page-projet .suite { --signal: var(--repere-sombre); } /* bloc noir en bas de page */
 .page-projet :focus-visible { outline-color: var(--encre); }
 .page-projet main { padding-top: 54px; } /* place du header, désormais fixe */
-.page-projet .nav-nom { display: block; }
 
 .fiche dt, .credits-titre, .suite-repere, .film-bouton, .palette b {
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* Tête : titre à gauche, fiche à droite */
@@ -24,29 +21,29 @@
   padding: 96px var(--marge) 80px;
 }
 .pp-titre { display: grid; gap: 24px; justify-items: start; min-width: 0; }
-.pp-fil ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; color: var(--signal); }
+.pp-fil ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-size: 1rem; line-height: 1.4; color: var(--signal); }
 .pp-fil li + li::before { content: "/"; margin: 0 10px; } /* fil d'Ariane : Projets / catégorie · n° */
 .pp-fil a { color: var(--encre); text-underline-offset: 3px; }
 .pp-titre h1 {
   view-transition-name: titre-projet; /* reçoit le titre cliqué dans la liste (site.css) */
   margin: 0;
   font-size: clamp(64px, 10.4vw, 150px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 .pp-intro { max-width: 640px; font-size: 1.125rem; line-height: 1.45; }
-.etape-lien a { font-size: 0.9375rem; text-underline-offset: 3px; }
+.etape-lien a { font-size: 1rem; text-underline-offset: 3px; }
 .pp-chapo {
   max-width: 760px;
   font-size: clamp(22px, 2.78vw, 40px);
   line-height: 1.2; /* chapô sur plusieurs lignes : il respire */
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 .fiche { flex: none; width: 420px; margin: 0; }
 .fiche div { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--encre); }
 .fiche dt { flex: none; width: 116px; color: var(--signal); } /* « Réservation », le plus long libellé, tient sans toucher la valeur */
-.fiche dd { margin: 0; font-size: 0.9375rem; line-height: 1.45; }
+.fiche dd { margin: 0; font-size: 1rem; line-height: 1.45; }
 
 /* Vidéo : bloc dans la page ; sur ordinateur, elle grandit au défilement (projet.js) */
 .film { padding: 0 var(--marge); }
@@ -75,7 +72,7 @@
 .film-pause { bottom: 40px; padding: 12px 18px; }
 .film-duree { color: var(--repere-sombre); } /* sur le bouton noir : le gris clair des fonds sombres (contraste 6:1) */
 @media (hover: hover) and (pointer: fine) {
-  .film-bouton:hover { background: #333; }
+  .film-bouton:hover { background: #3D3D3D; }
 }
 
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
@@ -104,10 +101,10 @@
   font-variant-numeric: tabular-nums;
   font-size: 96px;
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
-.etape h2 { margin: 0; font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
-.etape-texte p:last-child { font-size: 0.9375rem; line-height: 1.45; }
+.etape h2 { margin: 0; font-size: 40px; font-weight: 400; line-height: 1; letter-spacing: -0.03em; }
+.etape-texte p:last-child { font-size: 1.125rem; line-height: 1.45; }
 
 .etape-image { width: fit-content; max-width: 100%; }
 .palette, .etape-grille { width: 100%; }
@@ -121,6 +118,8 @@
 }
 .etape-image img { width: auto; max-width: 100%; } /* jamais agrandie au-delà de sa taille réelle */
 .etape-grille, .vitrine-grille { display: grid; gap: 12px; }
+.etape-image.filet img { border: 1px solid var(--papier-fonce); } /* planches de charte blanches : un filet les détache de la page */
+.palette { outline: 1px solid var(--papier-fonce); outline-offset: -1px; } /* le blanc reste visible */
 .carres img { aspect-ratio: 1; padding: 8%; background: #fff; } /* recherches de formats différents, alignées */
 .cadres img { aspect-ratio: 4 / 3; background: var(--papier-fonce); } /* formats mêlés, cadres égaux */
 
@@ -153,7 +152,7 @@
 .palette li.clair { color: var(--papier); }
 .palette svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .palette li { isolation: isolate; }
-.palette span { font-size: 0.9375rem; line-height: 1.45; }
+.palette span { font-size: 1rem; line-height: 1.45; }
 
 .ecrans { display: flex; gap: 20px; }
 .ecrans img { display: block; width: 200px; height: auto; }
@@ -164,8 +163,8 @@
 /* Crédits */
 .credits { display: grid; gap: 12px; padding: 0 var(--marge) 140px; }
 .credits-titre { color: var(--signal); }
-.credits p:not(.credits-titre) { max-width: 520px; font-size: 0.9375rem; line-height: 1.45; }
-.liens { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.credits p:not(.credits-titre) { max-width: 520px; font-size: 1rem; line-height: 1.45; }
+.liens { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0; padding: 0; list-style: none; font-size: 1rem; }
 .liens a { text-underline-offset: 3px; }
 
 /* Projet suivant */
@@ -185,7 +184,7 @@
   justify-self: start;   /* boîte à la taille du texte : transition vers la page suivante sans déformation */
   font-size: clamp(56px, 8.33vw, 120px);
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-decoration: none;
   transform-origin: left center;
   transition: scale 160ms var(--ease-out);
@@ -201,14 +200,14 @@
 .legal h1 {
   margin: 0 0 56px;
   font-size: clamp(56px, 8.33vw, 120px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
-.legal h2 { max-width: 680px; margin: 48px 0 12px; font-size: 1.5rem; font-weight: 500; line-height: 1.15; }
+.legal h2 { max-width: 680px; margin: 48px 0 12px; font-size: 1.5rem; font-weight: 400; line-height: 1.15; }
 .legal p { max-width: 680px; margin-top: 12px; font-size: 1.0625rem; line-height: 1.55; }
 .legal a { text-underline-offset: 3px; }
-.legal .legal-date { margin-top: 56px; font-size: 0.875rem; color: var(--signal); }
+.legal .legal-date { margin-top: 56px; font-size: 1rem; color: var(--signal); }
 .pied-legal [aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Page 404 */
@@ -222,7 +221,7 @@
   min-height: 100svh;
   padding: 40px var(--marge);
 }
-.erreur h1 { margin: 0; font-size: clamp(72px, 13.9vw, 200px); font-weight: 500; line-height: 0.88; letter-spacing: -0.02em; }
+.erreur h1 { margin: 0; font-size: clamp(72px, 13.9vw, 200px); font-weight: 400; line-height: 0.88; letter-spacing: -0.03em; }
 .erreur-contenu > p:not(.hero-actions) { max-width: 460px; font-size: 1.125rem; line-height: 1.45; }
 .erreur .hero-actions { margin-top: 8px; }
 
@@ -235,7 +234,7 @@
   padding: 0 var(--marge) 32px;
   background: var(--encre);
   color: var(--texte-doux);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 .pied-legal p:last-child { display: flex; gap: 24px; }
 .pied-legal a { color: var(--papier); text-decoration: none; } /* soulignement au survol : site.css */

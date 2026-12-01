@@ -2,36 +2,24 @@
    puis le hero de l'accueil (Figma « 2 · Hero », section C1 · N3, dessiné en 1440 et 390 : tailles en vw).
    Les sections ont leur propre fichier : projets.css, apropos.css, contact.css, projet.css. */
 
-/* Archivo (SIL Open Font License), hébergée avec le site : aucune requête vers Google.
-   Fichier variable, graisses 500 à 700. */
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url("../fonts/archivo-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+/* Outfit (SIL Open Font License), la police de l'identité why, hébergée avec le site : aucune requête vers Google.
+   Light pour le texte courant, Regular pour les titres et l'interface. Black reste réservée au dessin du logo. */
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/outfit-light.ttf") format("truetype"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/outfit-regular.ttf") format("truetype"); }
 
-/* Palette A « Noir et blanc » (Figma « 7 · Couleurs », choisie le 30/11/2026) */
+/* Identité why (charte graphique, tokens.css) : noir et blanc, deux gris.
+   Sur fond clair, les gris de texte sont plus foncés que le « gris moyen » de la charte, illisible en petit (3,4:1). */
 :root {
-  --fond: #0B0B0B;
-  --papier: #F4F4F2;
-  --encre: #0B0B0B;
-  --aplat: #E2E2DF;        /* ouverture de l'À propos, contact */
+  --fond: #0C0C0C;
+  --papier: #FFFFFF;
+  --encre: #0C0C0C;
+  --aplat: #E6E6E3;         /* gris clair de la charte : ouverture de l'À propos, contact */
   --papier-fonce: #E6E6E3;
-  --image: #2B2B2B;
-  --texte-doux: #8C8C8C;
-  --repere-sombre: #8C8C8C; /* numéros, années, libellés sur fond sombre */
-  --repere-clair: #666666;  /* les mêmes sur fond clair : contraste suffisant */
+  --image: #242424;         /* noir 90 % */
+  --texte-doux: #8C8C87;    /* gris moyen, sur fond noir (5,8:1) */
+  --repere-sombre: #8C8C87; /* numéros, années, libellés sur fond sombre */
+  --repere-clair: #555555;  /* les mêmes sur fond clair : noir 70 % */
+  --filet-sombre: #2A2A2A;
   --signal: var(--repere-sombre);
   --marge: 40px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);    /* entrées, réactions */
@@ -44,20 +32,20 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scrollbar-color: #555 var(--fond); } /* barre de défilement dans la palette */
+html { -webkit-text-size-adjust: 100%; scrollbar-color: #555555 var(--fond); } /* barre de défilement dans la palette */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } } /* liens internes, « Revenir en haut » */
 body {
   margin: 0;
   background: var(--fond);
   color: var(--papier);
-  font: 500 0.875rem/1.4 "Archivo", system-ui, sans-serif;
+  font: 300 1rem/1.4 "Outfit", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; /* texte clair sur noir : sans ça, il paraît plus gras sur Mac */
   -moz-osx-font-smoothing: grayscale;
 }
 p { margin: 0; }
 a { color: inherit; }
 a, button, summary { -webkit-tap-highlight-color: transparent; } /* pas de flash gris au toucher : chaque élément a son propre retour */
-::selection { background: rgba(140, 140, 140, 0.4); } /* lisible sur le noir comme sur le papier */
+::selection { background: rgba(140, 140, 135, 0.4); } /* lisible sur le noir comme sur le papier */
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
 /* Focus clavier : de la couleur du texte, donc visible sur le noir comme sur le papier ou l'aplat */
@@ -83,7 +71,7 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
   border-radius: 30px;
   background: var(--papier);
   color: var(--encre);
-  font-weight: 600;
+  font-weight: 400;
   text-decoration: none;
   transform: translateY(-160%);
 }
@@ -127,12 +115,22 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
 .nav a[aria-current]::after { transform: scaleX(1); }
 .nav-cachee { transform: translateY(-100%); }
 .nav a { text-decoration: none; }
-.nav-nom { display: none; } /* retiré du menu sur ordinateur dans la maquette… */
-.nav-fixe .nav-nom { display: block; } /* …mais utile une fois le hero passé */
+.nav-nom { display: block; line-height: 0; } /* le logo why, en SVG : noir ou blanc selon le fond (currentColor), jamais une autre couleur */
+.nav-nom svg { display: block; width: auto; height: 44px; }
 .nav-liens { display: flex; gap: 32px; margin-left: auto; }
 .nav-cv { color: var(--nav-cv); transition: color 200ms ease; }
 .nav-menu { display: none; }
 .nav :focus-visible { outline-color: currentColor; }
+
+/* ---------- Signature de la charte : le repère de 48 × 3 px ---------- */
+:is(.ap-label, .ct-infos h3, .credits-titre, .etape-num, .suite-repere)::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 14px;
+  background: currentColor;
+}
 
 /* ---------- Mouvement commun à toutes les pages ---------- */
 
@@ -164,8 +162,8 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
 }
 
 /* Soulignement qui se dessine de gauche à droite au survol (souris seulement) */
-.nav-nom, .nav-liens a, .nav-menu nav a, .ct-infos a, .ct-pied a, .pied-legal a, .hero-reperes a { position: relative; }
-.nav-nom::after, .nav-liens a::after, .nav-menu nav a::after, .ct-infos a::after, .ct-pied a::after, .pied-legal a::after, .hero-reperes a::after {
+.nav-liens a, .nav-menu nav a, .ct-infos a, .ct-pied a, .pied-legal a, .hero-reperes a { position: relative; }
+.nav-liens a::after, .nav-menu nav a::after, .ct-infos a::after, .ct-pied a::after, .pied-legal a::after, .hero-reperes a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -178,10 +176,10 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
   transition: transform 200ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.nav-nom, .nav-liens a, .ct-infos a, .ct-pied a, .pied-legal a, .hero-reperes a):hover::after { transform: scaleX(1); }
+  :is(.nav-liens a, .ct-infos a, .ct-pied a, .pied-legal a, .hero-reperes a):hover::after { transform: scaleX(1); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  :is(.nav-nom, .nav-liens a, .ct-infos a, .ct-pied a, .pied-legal a, .hero-reperes a):hover { text-decoration: underline; text-underline-offset: 4px; }
+  :is(.nav-liens a, .ct-infos a, .ct-pied a, .pied-legal a, .hero-reperes a):hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
 /* Hero N3 « Coupe resserrée » (Figma page 2, section C1 · N3) : toutes les couches dans la même case.
@@ -205,9 +203,9 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
   margin: 0;
   padding: 10.42vw 2.22vw 0; /* 150 px à 1440 */
   font-size: 20.14vw;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -216,6 +214,7 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
 .ligne-nom { grid-row: 2; justify-self: end; margin-top: -1.46vw; } /* collé sous Yoan */
 
 .hero-contenu {
+  position: relative; /* au-dessus du fond animé, repère compris */
   align-self: start;
   margin: 13.19vw var(--marge) 0 52.78vw; /* à côté de « Yoan » */
 }
@@ -227,28 +226,24 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
   justify-content: space-between;
   gap: 24px;
   margin: 0 var(--marge) 40px;
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--texte-doux);
 }
 .hero-reperes a { text-decoration: none; transition: color 160ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .hero-reperes a:hover { color: var(--papier); }
 }
-.hero-infos { display: grid; gap: 8px; justify-items: start; }
-.mention {
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+.hero-infos { display: grid; gap: 12px; justify-items: start; }
+.hero-infos::before { content: ""; width: 48px; height: 3px; margin-bottom: 4px; background: currentColor; }
+.devise { font-size: clamp(1.75rem, 2.5vw, 2.25rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.03em; }
+.petit { max-width: 440px; font-size: 1.125rem; color: var(--papier-fonce); }
 .mobile { display: none; }
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .bouton {
+  font-size: 1.0625rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -256,10 +251,8 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
   padding: 0 28px;
   border: 1.5px solid transparent;
   border-radius: 30px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   text-decoration: none;
   transition: background-color 160ms ease, color 160ms ease, transform 120ms var(--ease-out);
 }
@@ -267,7 +260,7 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
 .bouton-contour { border-color: var(--papier); }
 .bouton:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) {
-  .bouton-plein:hover { background: #D6D6D2; }
+  .bouton-plein:hover { background: var(--papier-fonce); }
   .bouton-contour:hover { background: var(--papier); color: var(--encre); }
 }
 
@@ -283,7 +276,7 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
 /* Mobile : composition 390 */
 @media (max-width: 760px) {
   :root { --marge: 20px; }
-  .nav-nom { display: block; }
+  .nav-nom svg { height: 36px; }
   .nav-liens { display: none; }
   .nav-menu { display: block; position: relative; }
   .nav-menu summary { list-style: none; cursor: pointer; }
@@ -308,12 +301,12 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
   .ligne-nom { font-size: 21.46vw; justify-self: start; margin-top: -3.59vw; }
 
   .hero-contenu { grid-row: 2; margin: 40px var(--marge) 0; }
-  .petit { max-width: 240px; }
+  .petit { max-width: 340px; font-size: 1.0625rem; }
   .mobile { display: inline; }
   .ordi { display: none; }
   .hero-actions { flex-direction: column; margin-top: 38px; }
   .bouton { width: 100%; }
-  .hero-reperes { grid-row: 3; justify-content: flex-start; gap: 12px; margin: 48px var(--marge) 32px; font-size: 0.8125rem; }
+  .hero-reperes { grid-row: 3; justify-content: flex-start; gap: 12px; margin: 48px var(--marge) 32px; font-size: 1rem; }
 }
 
 /* Mouvement : une seule entrée au chargement, rien au défilement */
@@ -324,7 +317,6 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
   .hero-infos > *, .hero .bouton { animation: apparait 0.45s var(--ease-out) both; }
   .hero-infos > :nth-child(1) { animation-delay: 0.55s; }
   .hero-infos > :nth-child(2) { animation-delay: 0.61s; }
-  .hero-infos > :nth-child(3) { animation-delay: 0.67s; }
   .hero .bouton-plein { animation-delay: 0.73s; }
   .hero .bouton-contour { animation-delay: 0.79s; }
   .hero-reperes { animation: apparait 0.45s var(--ease-out) 0.9s both; }
@@ -350,8 +342,7 @@ p { text-wrap: pretty; } /* pas de mot seul en fin de paragraphe */
   padding-block: 6px;
   margin-block: -6px;
 }
-.nav-nom { padding-block: 6px; margin-block: -6px; } /* sans « display » : il reste masqué sur le hero (ordinateur) */
 .nav-menu nav { gap: 18px; }
 .nav-menu nav a { padding-block: 8px; margin-block: -8px; }
-.nav-nom::after, .nav-liens a::after, .nav-menu nav a::after, .ct-infos a::after, .ct-pied a::after,
+.nav-liens a::after, .nav-menu nav a::after, .ct-infos a::after, .ct-pied a::after,
 .pied-legal a::after, .hero-reperes a::after { bottom: 3px; } /* le trait reste sous le mot malgré le rembourrage */

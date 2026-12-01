@@ -7,19 +7,22 @@ En ligne : https://yoanguillemot.fr/
 ## Structure
 
 ```
-index.html                      accueil : hero, liste des 14 projets, à propos, contact
+index.html                      accueil : hero, dernier projet animé au défilement, à propos, contact
+projets.html                    liste des 15 projets
 projets/                        une page par projet
 mentions-legales.html           mentions légales
 politique-confidentialite.html  politique de confidentialité (RGPD)
 404.html                        page d'erreur servie par GitHub Pages
 assets/css/                     site.css (commun), puis un fichier par section
-assets/js/                      scripts natifs : navigation, apparitions, vidéos, copie de l'adresse
-assets/img/                     visuels AVIF avec repli JPEG ou PNG
+assets/js/                      scripts natifs : navigation, apparitions, défilement, vidéos, copie de l'adresse
+assets/img/                     visuels AVIF avec repli JPEG ou PNG, logo why en SVG, favicons
 assets/video/                   présentations vidéo des concepts de sites
-assets/fonts/                   Archivo, auto hébergée
+assets/fonts/                   Outfit (SIL Open Font License), auto hébergée
 assets/docs/                    CV et dossier de stratégie reCUL
-sitemap.xml, robots.txt, CNAME
+site.webmanifest, sitemap.xml, robots.txt, CNAME
 ```
+
+Le site suit l'identité visuelle personnelle « why » : noir et blanc, police Outfit.
 
 HTML, CSS et JavaScript sans bibliothèque. Ce dépôt contient la version publiée, générée à partir des sources de travail. Aucune dépendance, aucun cookie, aucun service tiers chargé.
 

@@ -1,0 +1,67 @@
+/* « Dernier projet » : après le hero, le logo why et ses déclinaisons.
+   Sans JavaScript ou avec les animations réduites, la composition finale est simplement affichée.
+   Sinon (dernier.js), la scène reste à l'écran et le défilement fait entrer les logos. */
+
+.dp { background: var(--papier); color: var(--encre); }
+.dp :focus-visible { outline-color: var(--encre); }
+
+.dp-scene {
+  --h: min(52vh, 30vw); /* hauteur de mise en page du logo principal : il ne dépasse jamais cette taille, il reste net */
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 48px;
+  padding: 104px var(--marge) 48px;
+}
+
+.dp-titre { margin: 0; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; }
+
+.dp-logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dp-logos li { display: grid; justify-items: center; gap: 28px; }
+.dp-logos img { display: block; width: auto; height: calc(var(--h) * 0.7); }
+/* le principal grandit depuis sa base, qui reste alignée avec les deux autres */
+.dp-logos .dp-principal img { height: var(--h); transform-origin: 50% 100%; }
+.dp-logos p { display: grid; justify-items: center; gap: 12px; font-size: 1.125rem; text-align: center; }
+.dp-logos p::before { content: ""; width: 48px; height: 3px; background: currentColor; }
+
+/* Animation au défilement : la piste donne la longueur de défilement, la scène y reste collée */
+.dp-anime .dp-piste { height: 320vh; height: 320svh; }
+.dp-anime .dp-scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+/* Les deux suites possibles, côte à côte : le projet en entier, et en plein (donc plus visible) tous les autres */
+.dp-fin { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 48px var(--marge) 120px; }
+.dp-fin .bouton { height: 56px; padding-inline: 32px; border-color: var(--encre); }
+.dp-fin .bouton-plein { gap: 10px; background: var(--encre); color: var(--papier); }
+.dp-fin .bouton-plein span { transition: transform 200ms var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .dp-fin .bouton-contour:hover { background: var(--encre); color: var(--papier); }
+  .dp-fin .bouton-plein:hover { background: #3D3D3D; border-color: #3D3D3D; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dp-fin .bouton-plein:hover span { transform: translateX(4px); }
+}
+
+/* Mobile : les trois logos restent côte à côte */
+@media (max-width: 760px) {
+  .dp-scene { --h: min(44vh, 68vw); gap: 32px; padding-top: 88px; padding-bottom: 32px; }
+  .dp-logos { display: flex; justify-content: space-between; align-items: flex-end; } /* au moins 2x de vide entre les logos */
+  .dp-logos li { gap: 20px; }
+  .dp-logos p { font-size: 1rem; }
+  .dp-fin { flex-direction: column; padding: 24px var(--marge) 72px; }
+  .dp-fin .bouton { width: 100%; }
+}

@@ -56,7 +56,7 @@ if (nav) {
     if (id && lien.hash === '#' + id) lien.setAttribute('aria-current', 'location');
     else lien.removeAttribute('aria-current');
   });
-  const sections = ['projets', 'a-propos', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+  const sections = ['a-propos', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
   if (sections.length && 'IntersectionObserver' in window) {
     const visibles = new Set();
     const observateur = new IntersectionObserver(entrees => {
@@ -64,9 +64,7 @@ if (nav) {
       marquer(sections.map(s => s.id).filter(id => visibles.has(id)).pop());
     }, { rootMargin: '-45% 0px -50% 0px' }); // une bande au milieu de l'écran
     sections.forEach(s => observateur.observe(s));
-  } else if (location.pathname.includes('/projets/')) {
-    marquer('projets'); // page projet : on est dans « Projets »
-  }
+  } // sur la liste et les pages projet, le lien « Projets » est marqué dans la page elle-même
 
   addEventListener('scroll', maj, { passive: true }); // le navigateur l'envoie au plus une fois par image
   addEventListener('resize', () => maj(true), { passive: true });

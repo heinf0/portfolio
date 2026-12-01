@@ -3,7 +3,7 @@
 
 .projets {
   --signal: var(--repere-clair);
-  padding: 120px 40px;
+  padding: 150px 40px 120px;
   background: var(--papier);
   color: var(--encre);
 }
@@ -14,12 +14,12 @@
   align-items: flex-end;
   gap: 40px;
 }
-.projets h2 {
+.projets h1 {
   margin: 0;
   font-size: 120px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 .intro { max-width: 520px; font-size: 1.25rem; line-height: 1.45; }
 
@@ -28,12 +28,12 @@
 .categorie h3 {
   margin: 0;
   font-size: 56px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 .nombre { display: none; }
-.note { font-size: 0.9375rem; line-height: 1.45; }
+.note { font-size: 1rem; line-height: 1.45; }
 
 .index { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 
@@ -55,14 +55,12 @@
 /* Retour au clic (ordinateur et toucher) : le titre se resserre à peine */
 .titre { transform-origin: left center; transition: scale 160ms var(--ease-out); }
 .projet:active .titre { scale: 0.98; }
-.num { font-variant-numeric: tabular-nums; } /* 01 à 14 alignés */
+.num { font-variant-numeric: tabular-nums; } /* 01 à 15 alignés */
 
 .num, .type, .nombre {
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--signal);
 }
 .num { grid-area: num; align-self: center; }
@@ -72,10 +70,10 @@
   justify-self: start; /* boîte à la taille du texte : la transition vers la page projet ne le déforme pas */
   font-size: clamp(48px, 6.11vw, 88px);
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 .type { grid-area: type; margin-top: 8px; }
-.phrase { grid-area: phrase; align-self: center; font-size: 0.9375rem; line-height: 1.45; }
+.phrase { grid-area: phrase; align-self: center; font-size: 1rem; line-height: 1.45; }
 
 .apercu {
   grid-area: apercu;
@@ -123,10 +121,10 @@
 
 /* Mobile : composition 390 */
 @media (max-width: 760px) {
-  .projets { padding: 72px 20px; }
+  .projets { padding: 112px 20px 72px; }
   .projets-tete { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .projets h2 { font-size: 72px; }
-  .intro { font-size: 0.9375rem; }
+  .projets h1 { font-size: 72px; }
+  .intro { font-size: 1rem; }
   .chapitre { margin-top: 72px; }
   .categorie { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
   .categorie h3 { font-size: 30px; }
