@@ -31,9 +31,11 @@
   <link rel="preload" href="../assets/fonts/outfit-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css?v=20">
   <link rel="stylesheet" href="../assets/css/projet.css?v=20">
+  <link rel="stylesheet" href="../assets/css/scenes.css?v=20">
   <script src="../assets/js/projet.js?v=20" defer></script>
   <script src="../assets/js/nav.js?v=20" defer></script>
   <script src="../assets/js/revele.js?v=20" defer></script>
+  <script src="../assets/js/scenes.js?v=20" defer></script>
 </head>
 <body class="page-projet">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -95,16 +97,26 @@
         </div>
       </section>
 
-      <div class="etapes">
-        <section class="etape" data-revele="etape" aria-labelledby="s-le-barbier-en-ouverture">
-          <div class="etape-texte">
-            <p class="etape-num">01</p>
-            <h2 id="s-le-barbier-en-ouverture">Le barbier en ouverture</h2>
-            <p>En ouvrant le site, une vidéo du barbier au travail s'agrandit jusqu'au plein écran pendant que les lettres du nom s'envolent. Deux boutons sont là d'emblée&nbsp;: Réserver sur Planity et Voir les tarifs. Sur téléphone, Réserver sur Planity et Appeler restent en bas de l'écran.</p>
-          </div>
-          <div class="ecrans ecrans-1"><picture><source type="image/avif" srcset="../assets/img/site/mb-mob-accueil-390.avif 390w, ../assets/img/site/mb-mob-accueil-780.avif 780w" sizes="(max-width: 760px) 45vw, 300px"><img src="../assets/img/site/mb-mob-accueil-780.jpg" srcset="../assets/img/site/mb-mob-accueil-390.jpg 390w, ../assets/img/site/mb-mob-accueil-780.jpg 780w" sizes="(max-width: 760px) 45vw, 300px" width="780" height="1688" alt="Version téléphone&nbsp;: l'accueil, le barbier au travail et le nom Mr Barber" loading="lazy" decoding="async"></picture></div>
+        <section class="sc sc-rangee" data-scene="rangee" aria-labelledby="sc-01">
+          <div class="sc-piste"><div class="sc-colle">
+            <div class="sc-texte">
+            <p class="sc-num">01</p>
+            <h2 id="sc-01">Sur téléphone</h2>
+              <ol class="sc-legendes">
+                <li><b>Le barbier en ouverture</b><span>En ouvrant le site, une vidéo du barbier au travail s'agrandit jusqu'au plein écran pendant que les lettres du nom s'envolent. Deux boutons sont là d'emblée&nbsp;: Réserver sur Planity et Voir les tarifs. Sur téléphone, Réserver sur Planity et Appeler restent en bas de l'écran.</span></li>
+                <li><b>Les tarifs, par catégorie</b><span>Coupes et barbe, formule jeune, locks, tresses&nbsp;: les tarifs se déplient par catégorie, et la réservation passe toujours par Planity.</span></li>
+                <li><b>Ils en parlent</b><span>Les notes Planity et Google, puis un avis client, pour rassurer avant de réserver.</span></li>
+              </ol>
+            </div>
+            <ol class="sc-ecrans" aria-hidden="true">
+              <li><picture><source type="image/avif" srcset="../assets/img/site/mb-mob-accueil-390.avif 390w, ../assets/img/site/mb-mob-accueil-780.avif 780w" sizes="(max-width: 760px) 30vw, 300px"><img src="../assets/img/site/mb-mob-accueil-780.jpg" srcset="../assets/img/site/mb-mob-accueil-390.jpg 390w, ../assets/img/site/mb-mob-accueil-780.jpg 780w" sizes="(max-width: 760px) 30vw, 300px" width="780" height="1688" alt="Version téléphone&nbsp;: l'accueil, le barbier au travail et le nom Mr Barber" loading="lazy" decoding="async"></picture></li>
+              <li><picture><source type="image/avif" srcset="../assets/img/site/mb-mob-tarifs-390.avif 390w, ../assets/img/site/mb-mob-tarifs-780.avif 780w" sizes="(max-width: 760px) 30vw, 300px"><img src="../assets/img/site/mb-mob-tarifs-780.jpg" srcset="../assets/img/site/mb-mob-tarifs-390.jpg 390w, ../assets/img/site/mb-mob-tarifs-780.jpg 780w" sizes="(max-width: 760px) 30vw, 300px" width="780" height="1688" alt="Version téléphone&nbsp;: prestations et tarifs, coupes et barbe, formule jeune, locks, tresses" loading="lazy" decoding="async"></picture></li>
+              <li><picture><source type="image/avif" srcset="../assets/img/site/mb-mob-avis-390.avif 390w, ../assets/img/site/mb-mob-avis-780.avif 780w" sizes="(max-width: 760px) 30vw, 300px"><img src="../assets/img/site/mb-mob-avis-780.jpg" srcset="../assets/img/site/mb-mob-avis-390.jpg 390w, ../assets/img/site/mb-mob-avis-780.jpg 780w" sizes="(max-width: 760px) 30vw, 300px" width="780" height="1688" alt="Version téléphone&nbsp;: les notes Planity et Google et un avis client" loading="lazy" decoding="async"></picture></li>
+            </ol>
+          </div></div>
         </section>
 
+      <div class="etapes">
         <section class="etape" data-revele="etape" aria-labelledby="s-les-realisations-de-pres">
           <div class="etape-texte">
             <p class="etape-num">02</p>
@@ -112,24 +124,6 @@
             <p>Tresses, dégradés, locks&nbsp;: les coupes défilent à l'horizontale, en gros plan.</p>
           </div>
           <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/site/mb-realisations-640.avif 640w, ../assets/img/site/mb-realisations-1200.avif 1200w" sizes="(max-width: 760px) 100vw, 640px"><img src="../assets/img/site/mb-realisations-1200.jpg" srcset="../assets/img/site/mb-realisations-640.jpg 640w, ../assets/img/site/mb-realisations-1200.jpg 1200w" sizes="(max-width: 760px) 100vw, 640px" width="1200" height="750" alt="Galerie Nos réalisations, de près&nbsp;: tresses, dégradés et coiffures qui défilent à l'horizontale" loading="lazy" decoding="async"></picture></div>
-        </section>
-
-        <section class="etape" data-revele="etape" aria-labelledby="s-les-tarifs-par-categorie">
-          <div class="etape-texte">
-            <p class="etape-num">03</p>
-            <h2 id="s-les-tarifs-par-categorie">Les tarifs, par catégorie</h2>
-            <p>Coupes et barbe, formule jeune, locks, tresses&nbsp;: les tarifs se déplient par catégorie, et la réservation passe toujours par Planity.</p>
-          </div>
-          <div class="ecrans ecrans-1"><picture><source type="image/avif" srcset="../assets/img/site/mb-mob-tarifs-390.avif 390w, ../assets/img/site/mb-mob-tarifs-780.avif 780w" sizes="(max-width: 760px) 45vw, 300px"><img src="../assets/img/site/mb-mob-tarifs-780.jpg" srcset="../assets/img/site/mb-mob-tarifs-390.jpg 390w, ../assets/img/site/mb-mob-tarifs-780.jpg 780w" sizes="(max-width: 760px) 45vw, 300px" width="780" height="1688" alt="Version téléphone&nbsp;: prestations et tarifs, coupes et barbe, formule jeune, locks, tresses" loading="lazy" decoding="async"></picture></div>
-        </section>
-
-        <section class="etape" data-revele="etape" aria-labelledby="s-ils-en-parlent">
-          <div class="etape-texte">
-            <p class="etape-num">04</p>
-            <h2 id="s-ils-en-parlent">Ils en parlent</h2>
-            <p>Les notes Planity et Google, puis un avis client, pour rassurer avant de réserver.</p>
-          </div>
-          <div class="ecrans ecrans-1"><picture><source type="image/avif" srcset="../assets/img/site/mb-mob-avis-390.avif 390w, ../assets/img/site/mb-mob-avis-780.avif 780w" sizes="(max-width: 760px) 45vw, 300px"><img src="../assets/img/site/mb-mob-avis-780.jpg" srcset="../assets/img/site/mb-mob-avis-390.jpg 390w, ../assets/img/site/mb-mob-avis-780.jpg 780w" sizes="(max-width: 760px) 45vw, 300px" width="780" height="1688" alt="Version téléphone&nbsp;: les notes Planity et Google et un avis client" loading="lazy" decoding="async"></picture></div>
         </section>
       </div>
 

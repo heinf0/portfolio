@@ -31,9 +31,11 @@
   <link rel="preload" href="../assets/fonts/outfit-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css?v=20">
   <link rel="stylesheet" href="../assets/css/projet.css?v=20">
+  <link rel="stylesheet" href="../assets/css/scenes.css?v=20">
   <script src="../assets/js/projet.js?v=20" defer></script>
   <script src="../assets/js/nav.js?v=20" defer></script>
   <script src="../assets/js/revele.js?v=20" defer></script>
+  <script src="../assets/js/scenes.js?v=20" defer></script>
 </head>
 <body class="page-projet">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -95,21 +97,23 @@
         </div>
       </section>
 
-      <div class="etapes">
-        <section class="etape" data-revele="etape" aria-labelledby="s-une-enseigne-de-nuit">
-          <div class="etape-texte">
-            <p class="etape-num">01</p>
-            <h2 id="s-une-enseigne-de-nuit">Une enseigne de nuit</h2>
+        <section class="sc sc-bandes" data-scene="bandes" aria-labelledby="sc-01">
+          <div class="sc-piste"><div class="sc-colle">
+            <div class="sc-texte">
+            <p class="sc-num">01</p>
+            <h2 id="sc-01">Une enseigne de nuit</h2>
             <p>Noir et rose néon pour l'ambiance, citron et bleu pour les pages pratiques. Tout part du salon lui-même&nbsp;: ses ongles, ses photos et les avis de ses clientes.</p>
-          </div>
-          <ul class="palette" aria-label="Palette du projet">
-            <li class="clair"><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="#08060B"/></svg><span>Noir nuit</span><b>#08060B</b></li>
-            <li><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="#FF2E97"/></svg><span>Rose néon</span><b>#FF2E97</b></li>
-            <li><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="#D7FF3A"/></svg><span>Citron</span><b>#D7FF3A</b></li>
-            <li class="clair"><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="#2F35FF"/></svg><span>Bleu</span><b>#2F35FF</b></li>
-          </ul>
+            </div>
+            <ul class="sc-bandes-liste" aria-label="Palette du projet">
+              <li class="clair"><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="#08060B"/></svg><b>Noir nuit</b><span>#08060B</span></li>
+              <li><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="#FF2E97"/></svg><b>Rose néon</b><span>#FF2E97</span></li>
+              <li><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="#D7FF3A"/></svg><b>Citron</b><span>#D7FF3A</span></li>
+              <li class="clair"><svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="1" fill="#2F35FF"/></svg><b>Bleu</b><span>#2F35FF</span></li>
+            </ul>
+          </div></div>
         </section>
 
+      <div class="etapes">
         <section class="etape" data-revele="etape" aria-labelledby="s-le-neon-qui-s-allume">
           <div class="etape-texte">
             <p class="etape-num">02</p>

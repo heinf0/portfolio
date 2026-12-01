@@ -9,12 +9,12 @@ En ligne : https://yoanguillemot.fr/
 ```
 index.html                      accueil : hero, dernier projet animé au défilement, à propos, contact
 projets.html                    liste des 15 projets
-projets/                        une page par projet
+projets/                        une page par projet, avec des scènes au défilement (why en page immersive)
 mentions-legales.html           mentions légales
 politique-confidentialite.html  politique de confidentialité (RGPD)
 404.html                        page d'erreur servie par GitHub Pages
 assets/css/                     site.css (commun), puis un fichier par section
-assets/js/                      scripts natifs : navigation, apparitions, défilement, vidéos, copie de l'adresse
+assets/js/                      scripts natifs : navigation, apparitions, scènes au défilement, vidéos, copie de l'adresse
 assets/img/                     visuels AVIF avec repli JPEG ou PNG, logo why en SVG, favicons
 assets/video/                   présentations vidéo des concepts de sites
 assets/fonts/                   Outfit (SIL Open Font License), auto hébergée

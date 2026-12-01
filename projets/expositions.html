@@ -31,9 +31,11 @@
   <link rel="preload" href="../assets/fonts/outfit-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css?v=20">
   <link rel="stylesheet" href="../assets/css/projet.css?v=20">
+  <link rel="stylesheet" href="../assets/css/scenes.css?v=20">
   <script src="../assets/js/projet.js?v=20" defer></script>
   <script src="../assets/js/nav.js?v=20" defer></script>
   <script src="../assets/js/revele.js?v=20" defer></script>
+  <script src="../assets/js/scenes.js?v=20" defer></script>
 </head>
 <body class="page-projet">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -78,34 +80,25 @@
         <picture><source type="image/avif" srcset="../assets/img/mockup-david-1400.avif 1400w, ../assets/img/mockup-david-2800.avif 2800w" sizes="(max-width: 760px) 100vw, 1360px"><img src="../assets/img/mockup-david-2800.jpg" srcset="../assets/img/mockup-david-1400.jpg 1400w, ../assets/img/mockup-david-2800.jpg 2800w" sizes="(max-width: 760px) 100vw, 1360px" width="2000" height="1390" alt="L'affiche David dans un abribus, en ville" loading="lazy" decoding="async"></picture>
       </section>
 
-      <div class="etapes">
-        <section class="etape" data-revele="etape" aria-labelledby="s-david">
-          <div class="etape-texte">
-            <p class="etape-num">01</p>
-            <h2 id="s-david">David</h2>
-            <p>Je me suis inspiré de près des vraies affiches du Louvre&nbsp;: le tableau au premier plan, soutenu par une composition typographique. Bonaparte franchissant les Alpes, puis un portrait.</p>
-          </div>
-          <div class="etape-grille cols-2"><picture><source type="image/avif" srcset="../assets/img/site/affiche-david-595.avif"><img src="../assets/img/site/affiche-david-595.jpg" srcset="../assets/img/site/affiche-david-595.jpg" width="595" height="841" alt="Affiche David, première version&nbsp;: Bonaparte franchissant les Alpes" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="../assets/img/site/affiche-david-2-595.avif"><img src="../assets/img/site/affiche-david-2-595.jpg" srcset="../assets/img/site/affiche-david-2-595.jpg" width="595" height="841" alt="Affiche David, seconde version&nbsp;: un portrait d'homme peint" loading="lazy" decoding="async"></picture></div>
+        <section class="sc sc-galerie ton-mur" data-scene="galerie" aria-labelledby="sc-01">
+          <div class="sc-piste"><div class="sc-colle">
+            <ul class="sc-mur">
+              <li class="sc-carton sc-carton-titre">
+              <p class="sc-num">01</p>
+            <h2 id="sc-01">Trois expositions</h2>
+              </li>
+              <li class="sc-carton"><b>David</b><span>Je me suis inspiré de près des vraies affiches du Louvre&nbsp;: le tableau au premier plan, soutenu par une composition typographique. Bonaparte franchissant les Alpes, puis un portrait.</span></li>
+              <li class="sc-oeuvre"><picture><source type="image/avif" srcset="../assets/img/site/affiche-david-595.avif"><img src="../assets/img/site/affiche-david-595.jpg" srcset="../assets/img/site/affiche-david-595.jpg" width="595" height="841" alt="Affiche David, première version&nbsp;: Bonaparte franchissant les Alpes" loading="lazy" decoding="async"></picture></li>
+              <li class="sc-oeuvre"><picture><source type="image/avif" srcset="../assets/img/site/affiche-david-2-595.avif"><img src="../assets/img/site/affiche-david-2-595.jpg" srcset="../assets/img/site/affiche-david-2-595.jpg" width="595" height="841" alt="Affiche David, seconde version&nbsp;: un portrait d'homme peint" loading="lazy" decoding="async"></picture></li>
+              <li class="sc-carton"><b>Picasso</b><span>J'ai ensuite prolongé l'exercice avec Picasso, en deux versions&nbsp;: le nom à la verticale, puis en bas.</span></li>
+              <li class="sc-oeuvre"><picture><source type="image/avif" srcset="../assets/img/site/affiche-picasso-595.avif"><img src="../assets/img/site/affiche-picasso-595.jpg" srcset="../assets/img/site/affiche-picasso-595.jpg" width="595" height="841" alt="Affiche Picasso, première version&nbsp;: un visage cubiste coloré, le nom à la verticale" loading="lazy" decoding="async"></picture></li>
+              <li class="sc-oeuvre"><picture><source type="image/avif" srcset="../assets/img/site/affiche-picasso-2-595.avif"><img src="../assets/img/site/affiche-picasso-2-595.jpg" srcset="../assets/img/site/affiche-picasso-2-595.jpg" width="595" height="841" alt="Affiche Picasso, seconde version, le nom en bas" loading="lazy" decoding="async"></picture></li>
+              <li class="sc-carton"><b>Orchidaceae</b><span>Les orchidées, c'était surtout un entraînement à la mise en page et à la typographie, jusqu'aux colonnes de texte.</span></li>
+              <li class="sc-oeuvre"><picture><source type="image/avif" srcset="../assets/img/affiche-orchidee-1000.avif"><img src="../assets/img/affiche-orchidee-1000.jpg" srcset="../assets/img/affiche-orchidee-1000.jpg" width="640" height="904" alt="Affiche Orchidaceae, première version&nbsp;: des orchidées violettes sur fond magenta" loading="lazy" decoding="async"></picture></li>
+              <li class="sc-oeuvre"><picture><source type="image/avif" srcset="../assets/img/affiche-orchidee-1-1000.avif"><img src="../assets/img/affiche-orchidee-1-1000.jpg" srcset="../assets/img/affiche-orchidee-1-1000.jpg" width="640" height="904" alt="Affiche Orchidaceae, seconde version&nbsp;: orchidées et colonnes de texte" loading="lazy" decoding="async"></picture></li>
+            </ul>
+          </div></div>
         </section>
-
-        <section class="etape" data-revele="etape" aria-labelledby="s-picasso">
-          <div class="etape-texte">
-            <p class="etape-num">02</p>
-            <h2 id="s-picasso">Picasso</h2>
-            <p>J'ai ensuite prolongé l'exercice avec Picasso, en deux versions&nbsp;: le nom à la verticale, puis en bas.</p>
-          </div>
-          <div class="etape-grille cols-2"><picture><source type="image/avif" srcset="../assets/img/site/affiche-picasso-595.avif"><img src="../assets/img/site/affiche-picasso-595.jpg" srcset="../assets/img/site/affiche-picasso-595.jpg" width="595" height="841" alt="Affiche Picasso, première version&nbsp;: un visage cubiste coloré, le nom à la verticale" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="../assets/img/site/affiche-picasso-2-595.avif"><img src="../assets/img/site/affiche-picasso-2-595.jpg" srcset="../assets/img/site/affiche-picasso-2-595.jpg" width="595" height="841" alt="Affiche Picasso, seconde version, le nom en bas" loading="lazy" decoding="async"></picture></div>
-        </section>
-
-        <section class="etape" data-revele="etape" aria-labelledby="s-orchidaceae">
-          <div class="etape-texte">
-            <p class="etape-num">03</p>
-            <h2 id="s-orchidaceae">Orchidaceae</h2>
-            <p>Les orchidées, c'était surtout un entraînement à la mise en page et à la typographie, jusqu'aux colonnes de texte.</p>
-          </div>
-          <div class="etape-grille cols-2"><picture><source type="image/avif" srcset="../assets/img/affiche-orchidee-1000.avif"><img src="../assets/img/affiche-orchidee-1000.jpg" srcset="../assets/img/affiche-orchidee-1000.jpg" width="640" height="904" alt="Affiche Orchidaceae, première version&nbsp;: des orchidées violettes sur fond magenta" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="../assets/img/affiche-orchidee-1-1000.avif"><img src="../assets/img/affiche-orchidee-1-1000.jpg" srcset="../assets/img/affiche-orchidee-1-1000.jpg" width="640" height="904" alt="Affiche Orchidaceae, seconde version&nbsp;: orchidées et colonnes de texte" loading="lazy" decoding="async"></picture></div>
-        </section>
-      </div>
 
       <section class="credits" aria-label="Crédits">
         <p class="credits-titre">Crédits</p>

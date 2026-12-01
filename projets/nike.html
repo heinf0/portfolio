@@ -31,9 +31,11 @@
   <link rel="preload" href="../assets/fonts/outfit-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css?v=20">
   <link rel="stylesheet" href="../assets/css/projet.css?v=20">
+  <link rel="stylesheet" href="../assets/css/scenes.css?v=20">
   <script src="../assets/js/projet.js?v=20" defer></script>
   <script src="../assets/js/nav.js?v=20" defer></script>
   <script src="../assets/js/revele.js?v=20" defer></script>
+  <script src="../assets/js/scenes.js?v=20" defer></script>
 </head>
 <body class="page-projet">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -87,25 +89,25 @@
           </div>
           <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/nike-detail-720.avif 720w, ../assets/img/nike-detail-1440.avif 1440w" sizes="(max-width: 760px) 100vw, 640px"><img src="../assets/img/nike-detail-1440.jpg" srcset="../assets/img/nike-detail-720.jpg 720w, ../assets/img/nike-detail-1440.jpg 1440w" sizes="(max-width: 760px) 100vw, 640px" width="1440" height="1080" alt="Détail de l'affiche&nbsp;: la tête de Kylian Mbappé passe devant le D de STAND, son poing devant le O de OUT" loading="lazy" decoding="async"></picture></div>
         </section>
-
-        <section class="etape etape-pleine" data-revele="etape" aria-labelledby="s-le-sport-d-abord">
-          <div class="etape-texte">
-            <p class="etape-num">02</p>
-            <h2 id="s-le-sport-d-abord">Le sport d'abord</h2>
-            <p>Au second écran, on entre par le basket, le football ou le golf, puis on découvre les produits. Le sport d'abord, les produits ensuite.</p>
-          </div>
-          <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/nike-slide-1-1440.avif 1440w, ../assets/img/nike-slide-1-2880.avif 2880w" sizes="(max-width: 760px) 100vw, 1360px"><img src="../assets/img/nike-slide-1-2880.jpg" srcset="../assets/img/nike-slide-1-1440.jpg 1440w, ../assets/img/nike-slide-1-2880.jpg 2880w" sizes="(max-width: 760px) 100vw, 1360px" width="2000" height="1125" alt="Second écran&nbsp;: trois grandes cartes photo, basket, football et golf" loading="lazy" decoding="async"></picture></div>
-        </section>
-
-        <section class="etape" data-revele="etape" aria-labelledby="s-le-wireframe-de-depart">
-          <div class="etape-texte">
-            <p class="etape-num">03</p>
-            <h2 id="s-le-wireframe-de-depart">Le wireframe de départ</h2>
-            <p>J'ai mené la conception sur Figma, de ce wireframe en niveaux de gris jusqu'au premier résultat.</p>
-          </div>
-          <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/nike-slide-3-800.avif 800w, ../assets/img/nike-slide-3-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 640px"><img src="../assets/img/nike-slide-3-1600.jpg" srcset="../assets/img/nike-slide-3-800.jpg 800w, ../assets/img/nike-slide-3-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 640px" width="2000" height="1125" alt="Wireframe en niveaux de gris&nbsp;: trois cartes vides sous le menu" loading="lazy" decoding="async"></picture></div>
-        </section>
       </div>
+
+        <section class="sc sc-avant-apres" data-scene="avant-apres" aria-labelledby="sc-02">
+          <div class="sc-piste"><div class="sc-colle">
+            <div class="sc-texte">
+              <p class="sc-num">02</p>
+              <h2 id="sc-02">Du wireframe à la page</h2>
+              <div class="sc-aa-legendes">
+                <p class="sc-aa-avant"><b>Le wireframe de départ</b><span>J'ai mené la conception sur Figma, de ce wireframe en niveaux de gris jusqu'au premier résultat.</span></p>
+                <p class="sc-aa-apres"><b>Le sport d'abord</b><span>Au second écran, on entre par le basket, le football ou le golf, puis on découvre les produits. Le sport d'abord, les produits ensuite.</span></p>
+              </div>
+            </div>
+            <div class="sc-aa-cadre">
+              <div class="sc-aa-image"><picture><source type="image/avif" srcset="../assets/img/nike-slide-3-800.avif 800w, ../assets/img/nike-slide-3-1600.avif 1600w" sizes="(max-width: 760px) 100vw, 1360px"><img src="../assets/img/nike-slide-3-1600.jpg" srcset="../assets/img/nike-slide-3-800.jpg 800w, ../assets/img/nike-slide-3-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 1360px" width="2000" height="1125" alt="Wireframe en niveaux de gris&nbsp;: trois cartes vides sous le menu" loading="lazy" decoding="async"></picture></div>
+              <div class="sc-aa-image sc-aa-dessus"><picture><source type="image/avif" srcset="../assets/img/nike-slide-1-1440.avif 1440w, ../assets/img/nike-slide-1-2880.avif 2880w" sizes="(max-width: 760px) 100vw, 1360px"><img src="../assets/img/nike-slide-1-2880.jpg" srcset="../assets/img/nike-slide-1-1440.jpg 1440w, ../assets/img/nike-slide-1-2880.jpg 2880w" sizes="(max-width: 760px) 100vw, 1360px" width="2000" height="1125" alt="Second écran&nbsp;: trois grandes cartes photo, basket, football et golf" loading="lazy" decoding="async"></picture></div>
+              <span class="sc-aa-trait" aria-hidden="true"></span>
+            </div>
+          </div></div>
+        </section>
 
       <section class="credits" aria-label="Crédits">
         <p class="credits-titre">Crédits</p>

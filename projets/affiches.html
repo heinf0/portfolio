@@ -31,9 +31,11 @@
   <link rel="preload" href="../assets/fonts/outfit-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css?v=20">
   <link rel="stylesheet" href="../assets/css/projet.css?v=20">
+  <link rel="stylesheet" href="../assets/css/scenes.css?v=20">
   <script src="../assets/js/projet.js?v=20" defer></script>
   <script src="../assets/js/nav.js?v=20" defer></script>
   <script src="../assets/js/revele.js?v=20" defer></script>
+  <script src="../assets/js/scenes.js?v=20" defer></script>
 </head>
 <body class="page-projet">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -78,43 +80,28 @@
         <picture><source type="image/avif" srcset="../assets/img/affiche-jolagreen-1240.avif 1240w, ../assets/img/affiche-jolagreen-2480.avif 2480w" sizes="(max-width: 760px) 100vw, 1360px"><img src="../assets/img/affiche-jolagreen-2480.jpg" srcset="../assets/img/affiche-jolagreen-1240.jpg 1240w, ../assets/img/affiche-jolagreen-2480.jpg 2480w" sizes="(max-width: 760px) 100vw, 1360px" width="2000" height="2829" alt="Affiche du concert de Jolagreen23 à l'Olympia, sur fond vert profond" loading="lazy" decoding="async"></picture>
       </section>
 
-      <div class="etapes">
-        <section class="etape" data-revele="etape" aria-labelledby="s-nono-la-grinta-la-cigale">
-          <div class="etape-texte">
-            <p class="etape-num">01</p>
-            <h2 id="s-nono-la-grinta-la-cigale">Nono La Grinta, La Cigale</h2>
-            <p>Une calligraphie blanche posée sur une photo de nuit, en noir et blanc.</p>
+        <section class="sc sc-cartes" data-scene="cartes" aria-labelledby="sc-01">
+          <div class="sc-entete">
+            <p class="sc-num">01</p>
+            <h2 id="sc-01">Les affiches</h2>
           </div>
-          <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/affiche-nono-la-grinta-1440.avif"><img src="../assets/img/affiche-nono-la-grinta-1440.jpg" srcset="../assets/img/affiche-nono-la-grinta-1440.jpg" width="1200" height="1697" alt="Affiche du concert de Nono La Grinta à La Cigale, calligraphie blanche sur photo en noir et blanc" loading="lazy" decoding="async"></picture></div>
+          <figure class="sc-panneau">
+            <picture><source type="image/avif" srcset="../assets/img/affiche-nono-la-grinta-1440.avif"><img src="../assets/img/affiche-nono-la-grinta-1440.jpg" srcset="../assets/img/affiche-nono-la-grinta-1440.jpg" width="1200" height="1697" alt="Affiche du concert de Nono La Grinta à La Cigale, calligraphie blanche sur photo en noir et blanc" loading="lazy" decoding="async"></picture>
+            <figcaption class="sc-cartel"><b>Nono La Grinta, La Cigale</b><span>Une calligraphie blanche posée sur une photo de nuit, en noir et blanc.</span></figcaption>
+          </figure>
+          <figure class="sc-panneau">
+            <picture><source type="image/avif" srcset="../assets/img/affiche-klm-1440.avif"><img src="../assets/img/affiche-klm-1440.jpg" srcset="../assets/img/affiche-klm-1440.jpg" width="1200" height="1697" alt="Affiche du concert de KLM à la Gaîté Lyrique, lettres rouges sur photo sombre" loading="lazy" decoding="async"></picture>
+            <figcaption class="sc-cartel"><b>KLM, Gaîté Lyrique</b><span>Du rouge sur noir, pour un artiste masqué.</span></figcaption>
+          </figure>
+          <figure class="sc-panneau">
+            <picture><source type="image/avif" srcset="../assets/img/affiche-lamano-1440.avif"><img src="../assets/img/affiche-lamano-1440.jpg" srcset="../assets/img/affiche-lamano-1440.jpg" width="1200" height="1697" alt="Affiche La Mano 1.9&nbsp;: une moitié blanche, une moitié noire" loading="lazy" decoding="async"></picture>
+            <figcaption class="sc-cartel"><b>La Mano 1.9</b><span>L'affiche se coupe en deux&nbsp;: une moitié blanche pour le nom, une moitié noire pour le portrait.</span></figcaption>
+          </figure>
+          <figure class="sc-panneau">
+            <picture><source type="image/avif" srcset="../assets/img/affiche-crea-american-1440.avif"><img src="../assets/img/affiche-crea-american-1440.jpg" srcset="../assets/img/affiche-crea-american-1440.jpg" width="1200" height="1697" alt="Concept d'affiche pour le film American Gangster, en collage de journaux" loading="lazy" decoding="async"></picture>
+            <figcaption class="sc-cartel"><b>American Gangster</b><span>Côté cinéma, une affiche imaginée pour le film, montée en collage de journaux.</span></figcaption>
+          </figure>
         </section>
-
-        <section class="etape" data-revele="etape" aria-labelledby="s-klm-gaite-lyrique">
-          <div class="etape-texte">
-            <p class="etape-num">02</p>
-            <h2 id="s-klm-gaite-lyrique">KLM, Gaîté Lyrique</h2>
-            <p>Du rouge sur noir, pour un artiste masqué.</p>
-          </div>
-          <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/affiche-klm-1440.avif"><img src="../assets/img/affiche-klm-1440.jpg" srcset="../assets/img/affiche-klm-1440.jpg" width="1200" height="1697" alt="Affiche du concert de KLM à la Gaîté Lyrique, lettres rouges sur photo sombre" loading="lazy" decoding="async"></picture></div>
-        </section>
-
-        <section class="etape" data-revele="etape" aria-labelledby="s-la-mano-1-9">
-          <div class="etape-texte">
-            <p class="etape-num">03</p>
-            <h2 id="s-la-mano-1-9">La Mano 1.9</h2>
-            <p>L'affiche se coupe en deux&nbsp;: une moitié blanche pour le nom, une moitié noire pour le portrait.</p>
-          </div>
-          <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/affiche-lamano-1440.avif"><img src="../assets/img/affiche-lamano-1440.jpg" srcset="../assets/img/affiche-lamano-1440.jpg" width="1200" height="1697" alt="Affiche La Mano 1.9&nbsp;: une moitié blanche, une moitié noire" loading="lazy" decoding="async"></picture></div>
-        </section>
-
-        <section class="etape" data-revele="etape" aria-labelledby="s-american-gangster">
-          <div class="etape-texte">
-            <p class="etape-num">04</p>
-            <h2 id="s-american-gangster">American Gangster</h2>
-            <p>Côté cinéma, une affiche imaginée pour le film, montée en collage de journaux.</p>
-          </div>
-          <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/affiche-crea-american-1440.avif"><img src="../assets/img/affiche-crea-american-1440.jpg" srcset="../assets/img/affiche-crea-american-1440.jpg" width="1200" height="1697" alt="Concept d'affiche pour le film American Gangster, en collage de journaux" loading="lazy" decoding="async"></picture></div>
-        </section>
-      </div>
 
     </article>
 

@@ -31,9 +31,11 @@
   <link rel="preload" href="../assets/fonts/outfit-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css?v=20">
   <link rel="stylesheet" href="../assets/css/projet.css?v=20">
+  <link rel="stylesheet" href="../assets/css/scenes.css?v=20">
   <script src="../assets/js/projet.js?v=20" defer></script>
   <script src="../assets/js/nav.js?v=20" defer></script>
   <script src="../assets/js/revele.js?v=20" defer></script>
+  <script src="../assets/js/scenes.js?v=20" defer></script>
 </head>
 <body class="page-projet">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -78,41 +80,39 @@
         <picture><source type="image/avif" srcset="../assets/img/3x1000-rd92-1440.avif"><img src="../assets/img/3x1000-rd92-1440.jpg" srcset="../assets/img/3x1000-rd92-1440.jpg" width="1200" height="900" alt="RD92 dans un parking, à côté d'une voiture bleue, devant le titre 3x1000 en capitales géantes" loading="lazy" decoding="async"></picture>
       </section>
 
-      <div class="etapes">
-        <section class="etape" data-revele="etape" aria-labelledby="s-le-shooting">
-          <div class="etape-texte">
-            <p class="etape-num">01</p>
-            <h2 id="s-le-shooting">Le shooting</h2>
+        <section class="sc sc-pile sc-entier" data-scene="pile" aria-labelledby="sc-01">
+          <div class="sc-entete">
+            <p class="sc-num">01</p>
+            <h2 id="sc-01">Le shooting</h2>
             <p>Pour «&nbsp;3x1000&nbsp;», j'ai photographié RD92, Venom CZ et Mingo30 de nuit, en lumière froide.</p>
           </div>
-          <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/autres-venom-mingo-640.avif 640w, ../assets/img/autres-venom-mingo-1200.avif 1200w, ../assets/img/autres-venom-mingo-1440.avif 1440w" sizes="(max-width: 760px) 100vw, 640px"><img src="../assets/img/autres-venom-mingo-1440.jpg" srcset="../assets/img/autres-venom-mingo-640.jpg 640w, ../assets/img/autres-venom-mingo-1200.jpg 1200w, ../assets/img/autres-venom-mingo-1440.jpg 1440w" sizes="(max-width: 760px) 100vw, 640px" width="1200" height="900" alt="Venom CZ et Mingo30 de nuit, en lumière bleue, au pied d'un immeuble" loading="lazy" decoding="async"></picture></div>
+          <figure class="sc-panneau">
+            <picture><source type="image/avif" srcset="../assets/img/autres-venom-mingo-640.avif 640w, ../assets/img/autres-venom-mingo-1200.avif 1200w, ../assets/img/autres-venom-mingo-1440.avif 1440w" sizes="100vw"><img src="../assets/img/autres-venom-mingo-1440.jpg" srcset="../assets/img/autres-venom-mingo-640.jpg 640w, ../assets/img/autres-venom-mingo-1200.jpg 1200w, ../assets/img/autres-venom-mingo-1440.jpg 1440w" sizes="100vw" width="1200" height="900" alt="Venom CZ et Mingo30 de nuit, en lumière bleue, au pied d'un immeuble" loading="lazy" decoding="async"></picture>
+          </figure>
+          <figure class="sc-panneau">
+            <picture><source type="image/avif" srcset="../assets/img/3x1000-mingo30-1440.avif"><img src="../assets/img/3x1000-mingo30-1440.jpg" srcset="../assets/img/3x1000-mingo30-1440.jpg" width="1200" height="900" alt="Mingo30 dans un parking, devant le titre 3x1000 en capitales géantes" loading="lazy" decoding="async"></picture>
+            <figcaption class="sc-cartel"><b>Devant les lettres</b><span>«&nbsp;3x1000&nbsp;» s'écrit en capitales géantes, et les artistes passent devant les lettres.</span></figcaption>
+          </figure>
+          <figure class="sc-panneau">
+            <picture><source type="image/avif" srcset="../assets/img/3x1000-venord-1440.avif"><img src="../assets/img/3x1000-venord-1440.jpg" srcset="../assets/img/3x1000-venord-1440.jpg" width="1200" height="900" alt="Venom CZ dans un parking, devant le titre 3x1000" loading="lazy" decoding="async"></picture>
+            <figcaption class="sc-cartel"><b>La série</b><span>Venom CZ, puis RD92 dans la neige et dans une planche Marvel. Et la prod du son est aussi de moi, faite à deux avec un autre beatmaker.</span></figcaption>
+          </figure>
+          <figure class="sc-panneau">
+            <picture><source type="image/avif" srcset="../assets/img/autres-rdneige-1440.avif"><img src="../assets/img/autres-rdneige-1440.jpg" srcset="../assets/img/autres-rdneige-1440.jpg" width="1200" height="900" alt="RD92 de nuit, dans la neige" loading="lazy" decoding="async"></picture>
+          </figure>
+          <figure class="sc-panneau sc-contenir">
+            <picture><source type="image/avif" srcset="../assets/img/autres-rdmarvel-1200.avif"><img src="../assets/img/autres-rdmarvel-1200.jpg" srcset="../assets/img/autres-rdmarvel-1200.jpg" width="1200" height="1600" alt="RD92 glissé dans une planche de comics Marvel" loading="lazy" decoding="async"></picture>
+          </figure>
         </section>
 
-        <section class="etape" data-revele="etape" aria-labelledby="s-devant-les-lettres">
-          <div class="etape-texte">
-            <p class="etape-num">02</p>
-            <h2 id="s-devant-les-lettres">Devant les lettres</h2>
-            <p>«&nbsp;3x1000&nbsp;» s'écrit en capitales géantes, et les artistes passent devant les lettres.</p>
-          </div>
-          <div class="etape-image"><picture><source type="image/avif" srcset="../assets/img/3x1000-mingo30-1440.avif"><img src="../assets/img/3x1000-mingo30-1440.jpg" srcset="../assets/img/3x1000-mingo30-1440.jpg" width="1200" height="900" alt="Mingo30 dans un parking, devant le titre 3x1000 en capitales géantes" loading="lazy" decoding="async"></picture></div>
-        </section>
-
+      <div class="etapes">
         <section class="etape etape-pleine" data-revele="etape" aria-labelledby="s-la-retouche">
           <div class="etape-texte">
-            <p class="etape-num">03</p>
+            <p class="etape-num">02</p>
             <h2 id="s-la-retouche">La retouche</h2>
             <p>J'ai retouché toutes les images sur Lightroom, avant de passer sur Photoshop&nbsp;: détourages, détails, et le nom de chaque artiste en grand.</p>
           </div>
           <div class="etape-grille cols-2"><picture><source type="image/avif" srcset="../assets/img/autres-mingo30-640.avif 640w, ../assets/img/autres-mingo30-1200.avif 1200w, ../assets/img/autres-mingo30-1440.avif 1440w" sizes="(max-width: 760px) 50vw, 680px"><img src="../assets/img/autres-mingo30-1440.jpg" srcset="../assets/img/autres-mingo30-640.jpg 640w, ../assets/img/autres-mingo30-1200.jpg 1200w, ../assets/img/autres-mingo30-1440.jpg 1440w" sizes="(max-width: 760px) 50vw, 680px" width="1200" height="900" alt="Mingo30 devant son nom en capitales géantes, avec des zooms sur le logo des Knicks de sa veste" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="../assets/img/autres-venom-640.avif 640w, ../assets/img/autres-venom-1200.avif 1200w, ../assets/img/autres-venom-1440.avif 1440w" sizes="(max-width: 760px) 50vw, 680px"><img src="../assets/img/autres-venom-1440.jpg" srcset="../assets/img/autres-venom-640.jpg 640w, ../assets/img/autres-venom-1200.jpg 1200w, ../assets/img/autres-venom-1440.jpg 1440w" sizes="(max-width: 760px) 50vw, 680px" width="1200" height="900" alt="Venom CZ devant son nom en capitales géantes" loading="lazy" decoding="async"></picture></div>
-        </section>
-
-        <section class="etape etape-pleine" data-revele="etape" aria-labelledby="s-la-serie">
-          <div class="etape-texte">
-            <p class="etape-num">04</p>
-            <h2 id="s-la-serie">La série</h2>
-            <p>Venom CZ, puis RD92 dans la neige et dans une planche Marvel. Et la prod du son est aussi de moi, faite à deux avec un autre beatmaker.</p>
-          </div>
-          <div class="etape-grille cadres cols-3"><picture><source type="image/avif" srcset="../assets/img/3x1000-venord-1440.avif"><img src="../assets/img/3x1000-venord-1440.jpg" srcset="../assets/img/3x1000-venord-1440.jpg" width="1200" height="900" alt="Venom CZ dans un parking, devant le titre 3x1000" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="../assets/img/autres-rdneige-1440.avif"><img src="../assets/img/autres-rdneige-1440.jpg" srcset="../assets/img/autres-rdneige-1440.jpg" width="1200" height="900" alt="RD92 de nuit, dans la neige" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="../assets/img/autres-rdmarvel-1200.avif"><img src="../assets/img/autres-rdmarvel-1200.jpg" srcset="../assets/img/autres-rdmarvel-1200.jpg" width="1200" height="1600" alt="RD92 glissé dans une planche de comics Marvel" loading="lazy" decoding="async"></picture></div>
         </section>
       </div>
 
