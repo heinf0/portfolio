@@ -25,6 +25,12 @@
   const sinus = t => 0.5 - Math.cos(Math.PI * t) / 2;
   const mix = (a, b, t) => a + (b - a) * t;
 
+  // contours des lettres (Outfit 500, tools/contours-pourquoi.py) : le mur découpe ces formes plutôt que
+  // du texte, que Safari recalcule à chaque image quand il devient géant (18 images/s au lieu de 60)
+  const UPM = 1000;
+  const CONTOURS = {"i": "M62 0V-480H172V0ZM117 -568Q89 -568 70.5 -587Q52 -606 52 -634Q52 -662 70.5 -681Q89 -700 117 -700Q146 -700 164 -681Q182 -662 182 -634Q182 -606 164 -587Q146 -568 117 -568Z", "o": "M281 10Q211 10 154 -23.5Q97 -57 63.5 -114Q30 -171 30 -241Q30 -311 63.5 -367Q97 -423 154 -456.5Q211 -490 281 -490Q352 -490 409 -457Q466 -424 499.5 -367.5Q533 -311 533 -241Q533 -171 499.5 -114Q466 -57 409 -23.5Q352 10 281 10ZM281 -96Q322 -96 353.5 -114.5Q385 -133 402.5 -166Q420 -199 420 -241Q420 -283 402 -315Q384 -347 353 -365.5Q322 -384 281 -384Q241 -384 209.5 -365.5Q178 -347 160.5 -315Q143 -283 143 -241Q143 -199 160.5 -166Q178 -133 209.5 -114.5Q241 -96 281 -96Z", "p": "M318 10Q263 10 220 -13.5Q177 -37 152.5 -78Q128 -119 128 -171V-309Q128 -361 153 -402Q178 -443 221 -466.5Q264 -490 318 -490Q383 -490 435.5 -456.5Q488 -423 518.5 -366.5Q549 -310 549 -239Q549 -169 518.5 -112.5Q488 -56 435.5 -23Q383 10 318 10ZM61 200V-480H171V-351L152 -234L171 -118V200ZM300 -94Q340 -94 370.5 -112.5Q401 -131 418.5 -164Q436 -197 436 -240Q436 -283 418.5 -316Q401 -349 370.5 -367.5Q340 -386 300 -386Q260 -386 229 -367.5Q198 -349 181 -316Q164 -283 164 -240Q164 -197 181 -164Q198 -131 229 -112.5Q260 -94 300 -94Z", "q": "M262 10Q197 10 144.5 -23Q92 -56 61.5 -112.5Q31 -169 31 -239Q31 -310 61.5 -366.5Q92 -423 144.5 -456.5Q197 -490 262 -490Q317 -490 359.5 -466.5Q402 -443 427 -402Q452 -361 452 -309V-171Q452 -119 427.5 -78Q403 -37 360 -13.5Q317 10 262 10ZM280 -94Q341 -94 378.5 -135Q416 -176 416 -240Q416 -283 399 -316Q382 -349 351.5 -367.5Q321 -386 280 -386Q240 -386 209.5 -367.5Q179 -349 161.5 -316Q144 -283 144 -240Q144 -197 161.5 -164Q179 -131 209.5 -112.5Q240 -94 280 -94ZM409 200V-118L428 -234L409 -351V-480H519V200Z", "r": "M61 0V-480H171V0ZM171 -267 133 -286Q133 -377 173.5 -433.5Q214 -490 296 -490Q332 -490 361 -477Q390 -464 415 -435L343 -361Q330 -375 314 -381Q298 -387 277 -387Q231 -387 201 -358Q171 -329 171 -267Z", "u": "M258 10Q197 10 149.5 -17Q102 -44 75.5 -91.5Q49 -139 49 -201V-480H159V-206Q159 -171 170.5 -146.5Q182 -122 204.5 -109Q227 -96 258 -96Q306 -96 331.5 -124.5Q357 -153 357 -206V-480H467V-201Q467 -138 440.5 -90.5Q414 -43 367 -16.5Q320 10 258 10Z"};
+  const formes = Object.fromEntries(Object.entries(CONTOURS).map(([l, d]) => [l, new Path2D(d)]));
+
   /* ---------- mise en place : le mot de la page sert de patron ---------- */
   const murs = [document.createElement('canvas'), document.createElement('canvas')]; // côtés, face
   let W = 0, H = 0, dpr = 1, fs = 0, police = '', glyphes = [], trait = 0, T = { x: 0, y: 0 };
@@ -83,9 +89,12 @@
   const pose = (c, m) => c.setTransform(m[0] * dpr, m[1] * dpr, m[2] * dpr, m[3] * dpr, m[4] * dpr, m[5] * dpr);
   const decoupe = (c, m) => {
     c.globalCompositeOperation = 'destination-out';
-    pose(c, m);
-    c.font = police;
-    for (const g of glyphes) c.fillText(g.c, g.x, g.base);
+    const e = fs / UPM;
+    for (const g of glyphes) {
+      // la matrice du plan, puis la lettre posée à sa place sur la ligne de base, à la taille du texte
+      pose(c, [m[0] * e, m[1] * e, m[2] * e, m[3] * e, m[0] * g.x + m[2] * g.base + m[4], m[1] * g.x + m[3] * g.base + m[5]]);
+      c.fill(formes[g.c]);
+    }
     c.globalCompositeOperation = 'source-over';
     c.setTransform(1, 0, 0, 1, 0, 0);
   };
