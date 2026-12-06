@@ -1,28 +1,30 @@
 # Portfolio de Yoan Guillemot
 
-Portfolio de Yoan Guillemot, étudiant en web design à Digital Campus Paris, disponible en alternance et pour des projets : maquettes fonctionnelles de sites, UX UI, identité visuelle, affiches, photographie, le média (hein)fo, la chaîne reCUL et le beatmaking.
+why studio, le portfolio de Yoan Guillemot, étudiant en web design à Digital Campus Paris, disponible en alternance et pour des projets : sites, maquettes et identités visuelles.
 
 En ligne : https://yoanguillemot.fr/
 
 ## Structure
 
 ```
-index.html                      accueil : hero, dernier projet animé au défilement, à propos, contact
-projets.html                    liste des 15 projets
-projets/                        une page par projet, avec des scènes au défilement (why en page immersive)
+index.html                      accueil : le mot « pourquoi » dans un mur, les roues de projets, le studio, le contact
+projets.html                    tous les projets, avec filtres par thème
+projets/                        une page par projet ; les anciennes adresses renvoient vers les nouvelles
 mentions-legales.html           mentions légales
 politique-confidentialite.html  politique de confidentialité (RGPD)
 404.html                        page d'erreur servie par GitHub Pages
-assets/css/                     site.css (commun), puis un fichier par section
-assets/js/                      scripts natifs : navigation, apparitions, scènes au défilement, vidéos, copie de l'adresse
-assets/img/                     visuels AVIF avec repli JPEG ou PNG, logo why en SVG, favicons
-assets/video/                   présentations vidéo des concepts de sites
-assets/fonts/                   Outfit (SIL Open Font License), auto hébergée
-assets/docs/                    CV et dossier de stratégie reCUL
+assets/css/                     site.css (commun) et projet.css (pages projet et annexes)
+assets/js/                      scripts natifs : scène d'accueil, roues, studio, menu, liste, pages projet
+assets/img/                     visuels WebP, logo why, image de partage, favicons
+assets/seq/                     séquences d'images des sites, lues au défilement
+assets/fonts/                   Outfit en WOFF2 (SIL Open Font License), auto hébergée
+assets/docs/                    CV
 site.webmanifest, sitemap.xml, robots.txt, CNAME
 ```
 
-Le site suit l'identité visuelle personnelle « why » : noir et blanc, police Outfit.
+Le site suit l'identité visuelle personnelle « why » : noir et blanc, police Outfit. Sans JavaScript ou avec les animations réduites, chaque page reste complète, sans les scènes.
+
+Les concepts de sites présentés (non officiels) ne sont pas indexés : `noindex` sur leurs pages, images fermées dans robots.txt, absents du sitemap.
 
 HTML, CSS et JavaScript sans bibliothèque. Ce dépôt contient la version publiée, générée à partir des sources de travail. Aucune dépendance, aucun cookie, aucun service tiers chargé.
 
