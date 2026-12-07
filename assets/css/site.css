@@ -82,7 +82,7 @@ html.barre-suit.menu-ouvert .barre.est-cachee { transform: none; }
 /* ---------- S01 : la scène ---------- */
 /* sans script (ou sans animations) : un écran ; scene.js allonge la section pour le travelling */
 .ouverture { position: relative; }
-.ouverture.scene-active { height: 700svh; }
+.ouverture.scene-active { height: 1000svh; }
 .scene { position: relative; overflow: clip; }
 .scene__ecran { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
 .scene-active .scene { position: sticky; top: 0; height: 100svh; }
@@ -179,6 +179,7 @@ html.barre-suit.menu-ouvert .barre.est-cachee { transform: none; }
 }
 .scene-active .piece { position: absolute; left: 0; top: 0; backface-visibility: visible; }
 .scene-active .piece a { display: block; width: 100%; height: 100%; cursor: pointer; -webkit-user-drag: none; } /* un clic sur l'image ouvre le projet */
+.scene-active .roues.defile .piece a { pointer-events: none; } /* roues.js, pendant le défilement */
 .scene-active .piece img {
   display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; background: #1b1b1a;
   border-radius: 3px; pointer-events: none; -webkit-user-drag: none;
@@ -248,7 +249,7 @@ html.barre-suit.menu-ouvert .barre.est-cachee { transform: none; }
   /* sans script, pas de bouton Menu : les liens restent visibles dans la barre */
   .barre:has(.barre__menu[hidden]) .barre__liens { display: flex; gap: 20px; font-size: 14px; }
 
-  .ouverture.scene-active { height: 640svh; }
+  .ouverture.scene-active { height: 900svh; }
   .scene__contenu { justify-content: flex-start; padding: 116px var(--marge) 0; }
   .t-le, .t-suite { font-size: 36px; }
   .t-mot { font-size: calc((100vw - 2 * var(--marge)) / 1.93); line-height: 0.86; margin: -0.13em 0 0.14em; }

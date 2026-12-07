@@ -1,6 +1,6 @@
 // Après le mur : les projets, rangés par thème sur des roues posées en profondeur dans le noir.
-// Le scroll vertical fait avancer la caméra d'une roue à l'autre ; la roue devant soi se tourne de côté :
-// glissé au trackpad, Maj + molette, glisser à la souris ou au doigt, flèches gauche et droite.
+// Le scroll fait avancer la caméra d'une roue à l'autre et tourne la roue devant soi ; on peut aussi la tourner
+// de côté : glissé au trackpad, Maj + molette, glisser à la souris ou au doigt, flèches gauche et droite.
 // Un clic sur une image ouvre son projet ; le projet qui fait face est aussi nommé en bas.
 // Sans script ou avec les animations réduites : une liste par thème (voir site.css).
 (() => {
@@ -19,9 +19,9 @@
   if (mqReduit.matches) return;
 
   const DEBUT = parseFloat(section.dataset.roues) || 0; // les roues prennent la suite du mur à partir d'ici
-  const ARRIVEE = 0.235; // part du trajet où la première roue sort du noir
-  const PASSAGE = 0.235; // part du trajet entre deux roues
-  const ELAN = 440;      // degrés par unité de trajet : une roue tourne en arrivant et en repartant, jamais pendant qu'on la regarde
+  const ARRIVEE = 0.14;  // part du trajet où la première roue sort du noir
+  const PASSAGE = 0.14;  // part du trajet entre deux roues
+  const TOUR = 0.75;     // tours faits par une roue pendant qu'on la regarde
   const INCLINE = -15;   // on regarde les roues d'un peu au-dessus (degrés)
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -71,11 +71,35 @@
   });
   const N = roues.length;
   const TENUE = (1 - ARRIVEE - (N - 1) * PASSAGE) / N; // part du trajet passée devant chaque roue
-  const debut = k => ARRIVEE + k * (TENUE + PASSAGE);
-  const centre = k => debut(k) + TENUE / 2;
+  const centre = k => ARRIVEE + k * (TENUE + PASSAGE) + TENUE / 2;
+  const VITESSE = (TOUR * 360) / TENUE;               // degrés par unité de trajet
 
   /* ---------- mise en place ---------- */
   let W = 0, H = 0, P = 1000, ECART = 0, HC = 0;
+
+  const nomme = pj => {
+    face.querySelector('.face__num').textContent = pj.num;
+    face.querySelector('.face__nom').textContent = pj.nom;
+    face.querySelector('.face__type').textContent = pj.type;
+    face.querySelector('.face__lien').href = pj.href;
+  };
+  // la place prise en bas par le projet nommé : mesurée avec le nom le plus long
+  const hautFace = () => {
+    const long = roues.flatMap(r => r.pieces).reduce((a, pc) => (pc.projet.nom.length > a.nom.length ? pc.projet : a), { nom: '' });
+    nomme(long);
+    montre = null; // la boucle remettra le bon nom
+    const r = face.getBoundingClientRect();
+    return r.top - (face.classList.contains('est-vue') ? 0 : 12); // décalée de 12 px tant qu'elle est cachée
+  };
+  // où tombe à l'écran un point de la roue posée devant soi (y, z : dans la roue ; ty : son décalage vertical)
+  const ecran = (y, z, ty, zc, incline = INCLINE) => {
+    const sn = Math.sin(incline / DEG), cs = Math.cos(incline / DEG);
+    const Y = ty + y * cs - z * sn, Z = zc + y * sn + z * cs, oy = -0.04 * H; // origine de la perspective à 46 %
+    const e = P / (P - Z);
+    return { y: H / 2 + oy + (Y - oy) * e, e, base: y * cs - z * sn };
+  };
+  // Outfit, interligne 1 : le haut des lettres à 0,40 em au-dessus du milieu de la ligne, la ligne de base à 0,38 em au-dessous
+  const HAUT = 0.40, BAS = 0.38;
 
   const mise = () => {
     W = plateau.clientWidth; H = plateau.clientHeight;
@@ -83,26 +107,72 @@
     HC = mobile ? Math.min(190, H * 0.22) : Math.min(400, Math.max(240, H * 0.38)); // hauteur des images
     P = mobile ? 760 : 1150;
     plateau.style.perspective = `${P}px`;
+    // rien ne se chevauche : l'image de face s'arrête au-dessus du projet nommé en bas (et de l'indication),
+    // le grand titre reste sous la ligne des thèmes et au-dessus des images ; s'il n'y a pas la place, les images rapetissent
+    const haut = tete.getBoundingClientRect().bottom - plateau.getBoundingClientRect().top + 20;
+    const aideHaut = aide.getClientRects().length ? aide.getBoundingClientRect().top : Infinity; // cachée sur téléphone
+    const bas = Math.min(hautFace(), aideHaut) - plateau.getBoundingClientRect().top - 28;
     let Rmax = 0;
+    for (let essai = 0; essai < 8; essai++) {
+      let serre = false;
+      Rmax = 0;
+      for (const r of roues) {
+        const gap = HC * 0.24; // assez d'écart pour que deux images voisines ne se recouvrent pas, même vues de biais
+        const larg = r.pieces.map(pc => HC * pc.ratio);
+        const total = larg.reduce((s, w) => s + w + gap, 0);
+        r.R = Math.max(total / (2 * Math.PI), W * (mobile ? 0.9 : 0.6));
+        Rmax = Math.max(Rmax, r.R);
+        r.larg = larg; r.gap = gap;
+        const zc = P * 0.05 - r.R;
+        // la roue remonte si l'image de face descendrait trop bas (souris en haut de l'écran : la roue penche davantage)
+        const pied = ecran(HC / 2, r.R, 0, zc, INCLINE - 2.5);
+        r.ty = Math.min(H * (mobile ? -0.06 : -0.1), (bas - (H / 2 - 0.04 * H)) / pied.e - pied.base - 0.04 * H);
+        // le titre : sa taille d'origine, réduite si elle toucherait les thèmes en haut ou les images de face
+        // le haut des images de la moitié avant, quelle que soit la rotation, là où elles croisent [g, d] à l'écran
+        const largMax = Math.max(...larg);
+        const enveloppe = (g, d) => {
+          let min = Infinity;
+          for (const inc of [INCLINE - 2.5, INCLINE + 2.5]) for (let a = -90; a <= 90; a += 3) {
+            const sa = Math.sin(a / DEG), ca = Math.cos(a / DEG);
+            const pt = ecran(-HC / 2, r.R * ca, r.ty, zc, inc);
+            const x = W / 2 + r.R * sa * pt.e, demi = (largMax / 2) * Math.abs(ca) * pt.e + W * 0.04; // + la souris qui déplace la perspective
+            if (x + demi > g && x - demi < d) min = Math.min(min, pt.y);
+          }
+          return min;
+        };
+        // le titre : sa taille et sa place d'origine, remonté ou réduit pour rester entre les thèmes et les images
+        const voulu = W * (mobile ? 0.23 : 0.2) * (1 + r.R / P);
+        const cs = Math.cos(INCLINE / DEG);
+        let fs = voulu, yl = -HC * 0.62;
+        for (let i = 0; i < 4; i++) {
+          r.titre.style.fontSize = `${fs.toFixed(1)}px`;
+          const t = ecran(yl, 0, r.ty, zc);
+          const lw = r.titre.offsetWidth * t.e;
+          const plancher = enveloppe(W / 2 - lw / 2, W / 2 + lw / 2) - 18; // bas des lettres
+          fs = Math.min(voulu, (plancher - haut) / ((HAUT + BAS) * t.e));
+          const centre = Math.min(ecran(-HC * 0.62, 0, r.ty, zc).y, plancher - BAS * fs * t.e);
+          yl += (centre - t.y) / (t.e * cs);
+        }
+        r.fs = fs; r.yl = yl;
+        if (r.fs < voulu * 0.7) serre = true;
+      }
+      if (!serre) break;
+      HC *= 0.92;
+    }
     for (const r of roues) {
-      const gap = HC * 0.16;
-      const larg = r.pieces.map(pc => HC * pc.ratio);
-      const total = larg.reduce((s, w) => s + w + gap, 0);
-      r.R = Math.max(total / (2 * Math.PI), W * (mobile ? 0.9 : 0.6));
-      Rmax = Math.max(Rmax, r.R);
       let cumul = 0;
       r.pieces.forEach((pc, i) => {
-        const w = larg[i];
-        pc.angle = ((cumul + w / 2 - larg[0] / 2) / r.R) * DEG;
-        cumul += w + gap;
+        const w = r.larg[i];
+        pc.angle = ((cumul + w / 2 - r.larg[0] / 2) / r.R) * DEG;
+        cumul += w + r.gap;
         Object.assign(pc.li.style, {
           width: `${w}px`, height: `${HC}px`, marginLeft: `${-w / 2}px`, marginTop: `${-HC / 2}px`,
           transform: `rotateY(${pc.angle.toFixed(3)}deg) translateZ(${r.R.toFixed(1)}px)`,
         });
       });
       // le nom du thème, en très grand, au cœur de la roue : les images de devant passent devant, celles du fond derrière
-      r.titre.style.transform = `translate(-50%, -50%) translateY(${(-HC * 0.62).toFixed(1)}px) rotateX(${-INCLINE}deg)`;
-      r.titre.style.fontSize = `${Math.round(W * (mobile ? 0.23 : 0.2) * (1 + r.R / P))}px`;
+      r.titre.style.transform = `translate(-50%, -50%) translateY(${r.yl.toFixed(1)}px) rotateX(${-INCLINE}deg)`;
+      r.titre.style.fontSize = `${Math.max(1, Math.round(r.fs))}px`;
     }
     ECART = Rmax * 2 + P * 0.5; // distance entre deux roues
   };
@@ -120,8 +190,7 @@
     if (k >= N - 1) return N - 1;
     return reste < TENUE ? k : k + sinus((reste - TENUE) / PASSAGE);
   };
-  // la roue ne tourne avec le scroll qu'à l'approche et au départ ; devant elle, seul le visiteur la tourne
-  const rotation = (r, k, pr) => r.off - (pr - clamp(pr, debut(k), debut(k) + TENUE)) * ELAN;
+  const rotation = (r, k, pr) => -(pr - centre(k)) * VITESSE + r.off;
 
   const dessine = () => {
     const pr = clamp((p - DEBUT) / (1 - DEBUT));
@@ -138,33 +207,58 @@
       const devant = (c - k) * ECART + P * 0.05; // profondeur du bord avant de la roue (un peu devant l'écran)
       const zc = devant - r.R;                 // profondeur de son centre
       const rot = rotation(r, k, pr);
-      r.el.style.transform = `translate3d(0, ${(H * (mqMobile.matches ? -0.06 : -0.1)).toFixed(1)}px, ${zc.toFixed(1)}px) rotateX(${(INCLINE + smy * 2.5).toFixed(2)}deg)`;
+      r.el.style.transform = `translate3d(0, ${r.ty.toFixed(1)}px, ${zc.toFixed(1)}px) rotateX(${(INCLINE + smy * 2.5).toFixed(2)}deg)`;
       r.ul.style.transform = `rotateY(${rot.toFixed(3)}deg)`;
       // brouillard : ce qui est loin s'éteint dans le noir ; ce qui passe la caméra s'efface
       // et la roue suivante n'apparaît qu'en chemin : devant une roue, on ne voit qu'elle
-      const seule = clamp(1 - Math.abs(c - k) * 1.05);
+      // une roue s'efface avant que l'autre n'apparaisse : jamais deux à la fois (la première sort du noir comme avant)
+      const seule = clamp(1 - Math.abs(c - k) * (c < 0 ? 1.05 : 2));
       const brume = z => seule * (z > P * 0.2 ? clamp(1 - (z - P * 0.2) / (P * 0.45)) : 1);
       const bt = brume(zc);
-      r.titre.style.opacity = bt.toFixed(3);
-      r.titre.style.visibility = bt < 0.01 ? 'hidden' : '';
+      const ot = bt * (c > k ? clamp(1 - (c - k) * 12) : 1); // la roue qui s'en va grossit : son titre part tout de suite
+      r.titre.style.opacity = ot.toFixed(3);
+      r.titre.style.visibility = ot < 0.01 ? 'hidden' : '';
+      const dCam = P - zc; // distance de la caméra au centre de la roue
+      const seuil = dCam > r.R ? r.R / dCam : 0;
+      // où tombe chaque image à l'écran, de gauche à droite (ses quatre coins, roue penchée)
+      const inc = (INCLINE + smy * 2.5) / DEG, sn = Math.sin(inc), cs = Math.cos(inc), ox = smx * 0.04 * W;
+      const vues = r.pieces.map((pc, i) => {
+        const a = (pc.angle + rot) / DEG, sa = Math.sin(a), ca = Math.cos(a), hw = r.larg[i] / 2;
+        let g = Infinity, d = -Infinity;
+        for (const u of [-hw, hw]) for (const y of [-HC / 2, HC / 2]) {
+          const x = r.R * sa + u * ca, Z = zc + y * sn + (r.R * ca - u * sa) * cs;
+          const sx = ox + (x - ox) * (P / (P - Z));
+          g = Math.min(g, sx); d = Math.max(d, sx);
+        }
+        return { cos: ca, g, d };
+      });
+      const n = r.pieces.length;
       r.pieces.forEach((pc, i) => {
-        const a = (pc.angle + rot) / DEG;
-        const cos = Math.cos(a);
+        const cos = vues[i].cos;
         const z = zc + r.R * cos;
         const lum = 0.28 + 0.72 * Math.pow((1 + cos) / 2, 1.3);
-        const al = lum * brume(z);
+        // une image qui passe sur le bord, de biais, s'efface avant de mordre sur sa voisine plus proche
+        let libre = 1;
+        for (const j of [(i + n - 1) % n, (i + 1) % n]) {
+          const v = vues[j];
+          if (v.cos <= cos || v.cos < seuil) continue;
+          const ov = Math.min(vues[i].d, v.d) - Math.max(vues[i].g, v.g);
+          libre = Math.min(libre, clamp(1 - (ov + 6) / 14));
+        }
+        const al = lum * brume(z) * (cos < seuil ? 1 : libre);
         pc.li.style.opacity = al.toFixed(3);
         // les copies décoratives disparaissent tout à fait ; les vraies pièces gardent leur lien au clavier
         if (pc.li.classList.contains('piece--copie')) pc.li.style.visibility = al < 0.01 ? 'hidden' : '';
         else pc.li.style.pointerEvents = al < 0.01 ? 'none' : '';
-        const dos = cos < 0;
+        // de dos dès qu'on la voit par l'arrière : au-delà de la tangente tirée de la caméra, pas seulement au-delà de 90°
+        const dos = cos < seuil;
         if (dos !== r.dos[i]) { r.dos[i] = dos; pc.li.classList.toggle('dos', dos); }
       });
     });
 
     // la roue devant soi : son nom dans les thèmes, le projet qui fait face en bas
     const k = clamp(Math.round(c), 0, N - 1);
-    pres = pr > ARRIVEE * 0.75 && Math.abs(c - k) < 0.2;
+    pres = pr > ARRIVEE * 0.75 && Math.abs(c - k) < 0.03; // le projet nommé s'efface dès que la roue bouge vers soi
     if (k !== active) { active = k; themes.forEach((t, i) => (i === k ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'))); }
     tete.style.opacity = String(clamp((pr - ARRIVEE * 0.5) / (ARRIVEE * 0.5)));
     const r = roues[k];
@@ -172,15 +266,9 @@
     let best = 0, bestA = 999;
     r.pieces.forEach((pc, i) => { const d = Math.abs(tour(pc.angle + rot)); if (d < bestA) { bestA = d; best = i; } });
     const pj = r.pieces[best].projet;
-    if (pj !== montre) {
-      montre = pj;
-      face.querySelector('.face__num').textContent = pj.num;
-      face.querySelector('.face__nom').textContent = pj.nom;
-      face.querySelector('.face__type').textContent = pj.type;
-      face.querySelector('.face__lien').href = pj.href;
-    }
+    if (pj !== montre) { montre = pj; nomme(pj); }
     face.classList.toggle('est-vue', pres);
-    aide.classList.toggle('est-vue', pres && !aTourne); // l'indication reste jusqu'au premier tour donné
+    aide.classList.toggle('est-vue', pres && !aTourne && pr < centre(0) + TENUE * 0.3);
     return { pr, c, k, rot, best };
   };
 
@@ -226,8 +314,9 @@
   plateau.addEventListener('dragstart', e => e.preventDefault()); // Firefox : pas de glisser-déposer du lien
 
   /* ---------- tourner de côté : trackpad, Maj + molette, flèches ---------- */
-  // le geste garde son axe tant qu'il dure : un glissé latéral tourne la roue, un glissé vertical fait défiler la page
-  let axe = 'y', axeT = 0, cran = 0;
+  // le geste garde son axe tant qu'il dure. Il est décidé sur ses premiers pixels, avec une nette préférence
+  // pour le vertical : un trackpad envoie souvent un léger écart de côté en début de geste vers le bas
+  let axe = null, axeT = 0, cran = 0, ax = 0, ay = 0;
   racine.addEventListener('wheel', e => {
     if (!ouvert || e.ctrlKey) return; // Ctrl + molette : le zoom du navigateur
     const u = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerWidth : 1;
@@ -235,8 +324,17 @@
     const dy = e.deltaY * u;
     if (e.shiftKey && !dx) dx = dy; // Maj + molette, là où le système ne la change pas déjà en défilement latéral
     const t = performance.now();
-    if (t - axeT > 160) { axe = Math.abs(dx) > Math.abs(dy) || (e.shiftKey && dx) ? 'x' : 'y'; cran = 0; }
+    if (t - axeT > 160) { axe = null; ax = ay = 0; cran = 0; }
     axeT = t;
+    if (!axe) {
+      if (e.shiftKey && dx) axe = 'x';
+      else {
+        ax += dx; ay += dy;
+        if (Math.abs(ax) + Math.abs(ay) < 10) return; // pas encore décidé : la page défile normalement
+        axe = Math.abs(ax) > Math.abs(ay) * 1.5 ? 'x' : 'y';
+        if (axe === 'x') dx = ax; // les premiers pixels du geste comptent aussi
+      }
+    }
     if (axe !== 'x') return;
     e.preventDefault(); // ni défilement, ni page précédente au glissé de deux doigts
     if (e.shiftKey) { // molette de souris : un cran, un projet
@@ -310,7 +408,15 @@
   };
   const vers = k => section.offsetTop + (DEBUT + (1 - DEBUT) * centre(k)) * course();
 
-  addEventListener('scroll', () => { progression(); calme = performance.now(); demande(); }, { passive: true });
+  // pendant le défilement, les images ne réagissent plus au survol : ni effet de survol qui clignote
+  // sous la souris immobile, ni recherche de l'image survolée à chaque image
+  let finDefile = 0;
+  addEventListener('scroll', () => {
+    progression(); calme = performance.now(); demande();
+    racine.classList.add('defile');
+    clearTimeout(finDefile);
+    finDefile = setTimeout(() => racine.classList.remove('defile'), 180);
+  }, { passive: true });
   addEventListener('pointermove', e => {
     if (!mqSouris.matches || !visible) return;
     mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1;
@@ -357,7 +463,7 @@
     if (!section.classList.contains('scene-active')) return; // scene.js décide du mode ; sans travelling, la liste suffit
     face.hidden = false;
     aide.hidden = false;
-    aide.textContent = 'Glisser de côté pour tourner, cliquer pour ouvrir';
+    aide.textContent = 'Défiler ou glisser de côté pour tourner';
     mise();
     // arrivée par une ancre (retour d'une page projet) : on se place directement devant la bonne roue
     // le navigateur fait son propre saut vers l'ancre au chargement : on se replace après lui
