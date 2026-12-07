@@ -5,11 +5,13 @@ Disallow: /assets/img/projets/all-nailzz-on-me/
 Disallow: /assets/img/projets/mr-barber/
 Disallow: /assets/img/projets/pluie-studio/
 Disallow: /assets/img/projets/nike-acg-misery-ridge/
+Disallow: /assets/img/projets/new-era-mythical/
 Disallow: /assets/img/sites/
 Disallow: /assets/seq/
 Disallow: /assets/img/roues/all-nailzz-on-me-
 Disallow: /assets/img/roues/mr-barber-
 Disallow: /assets/img/roues/pluie-studio-
 Disallow: /assets/img/roues/nike-acg-misery-ridge-
+Disallow: /assets/img/roues/new-era-mythical-
 
 Sitemap: https://yoanguillemot.fr/sitemap.xml
