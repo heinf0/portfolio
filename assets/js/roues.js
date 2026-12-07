@@ -1,6 +1,7 @@
 // Après le mur : les projets, rangés par thème sur des roues posées en profondeur dans le noir.
-// Le scroll fait avancer la caméra d'une roue à l'autre et tourne la roue devant soi ; on peut aussi
-// la faire tourner en la glissant. Le projet qui fait face est nommé en bas ; un clic l'ouvre.
+// Le scroll vertical fait avancer la caméra d'une roue à l'autre ; la roue devant soi se tourne de côté :
+// glissé au trackpad, Maj + molette, glisser à la souris ou au doigt, flèches gauche et droite.
+// Un clic sur une image ouvre son projet ; le projet qui fait face est aussi nommé en bas.
 // Sans script ou avec les animations réduites : une liste par thème (voir site.css).
 (() => {
   const section = document.querySelector('[data-scene]');
@@ -18,9 +19,9 @@
   if (mqReduit.matches) return;
 
   const DEBUT = parseFloat(section.dataset.roues) || 0; // les roues prennent la suite du mur à partir d'ici
-  const ARRIVEE = 0.14;  // part du trajet où la première roue sort du noir
-  const PASSAGE = 0.14;  // part du trajet entre deux roues
-  const TOUR = 0.75;     // tours faits par une roue pendant qu'on la regarde
+  const ARRIVEE = 0.235; // part du trajet où la première roue sort du noir
+  const PASSAGE = 0.235; // part du trajet entre deux roues
+  const ELAN = 440;      // degrés par unité de trajet : une roue tourne en arrivant et en repartant, jamais pendant qu'on la regarde
   const INCLINE = -15;   // on regarde les roues d'un peu au-dessus (degrés)
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -66,12 +67,12 @@
     const groupes = [...parProjet.values()];
     for (let i = 0; groupes.some(g => g[i]); i++) for (const g of groupes) if (g[i]) ordre.push(g[i]);
     for (const pc of ordre) ul.append(pc.li);
-    return { el, ul, titre: el.querySelector('.roue__titre'), pieces: ordre, R: 0, off: 0, vit: 0, dos: [] };
+    return { el, ul, titre: el.querySelector('.roue__titre'), pieces: ordre, R: 0, off: 0, vit: 0, reste: 0, dos: [] };
   });
   const N = roues.length;
   const TENUE = (1 - ARRIVEE - (N - 1) * PASSAGE) / N; // part du trajet passée devant chaque roue
-  const centre = k => ARRIVEE + k * (TENUE + PASSAGE) + TENUE / 2;
-  const VITESSE = (TOUR * 360) / TENUE;               // degrés par unité de trajet
+  const debut = k => ARRIVEE + k * (TENUE + PASSAGE);
+  const centre = k => debut(k) + TENUE / 2;
 
   /* ---------- mise en place ---------- */
   let W = 0, H = 0, P = 1000, ECART = 0, HC = 0;
@@ -109,6 +110,7 @@
   /* ---------- état ---------- */
   let p = 0, cible = 0, mx = 0, my = 0, smx = 0, smy = 0;
   let visible = true, calme = 0, glisse = null, bloque = 0, active = -1, montre = null;
+  let ouvert = false, pres = false, aTourne = false;
 
   const trajet = pr => {
     if (pr < ARRIVEE) return -1.5 * (1 - sort(pr / ARRIVEE));
@@ -118,15 +120,17 @@
     if (k >= N - 1) return N - 1;
     return reste < TENUE ? k : k + sinus((reste - TENUE) / PASSAGE);
   };
-  const rotation = (r, k, pr) => -(pr - centre(k)) * VITESSE + r.off;
+  // la roue ne tourne avec le scroll qu'à l'approche et au départ ; devant elle, seul le visiteur la tourne
+  const rotation = (r, k, pr) => r.off - (pr - clamp(pr, debut(k), debut(k) + TENUE)) * ELAN;
 
   const dessine = () => {
     const pr = clamp((p - DEBUT) / (1 - DEBUT));
     // caché par l'opacité, pas par visibility : les projets restent atteignables au clavier (le focus les amène face caméra)
     const cache = p <= 0.01;
     racine.style.opacity = cache ? '0' : '1';
-    racine.style.pointerEvents = cache ? 'none' : '';
-    if (cache) return null; // rien à dessiner tant que les roues sont derrière le mur
+    racine.style.pointerEvents = cache ? 'none' : 'auto'; // « auto » et non « » : la feuille de style les laisse inertes par défaut
+    ouvert = !cache && pr > ARRIVEE * 0.5;
+    if (cache) { pres = false; return null; } // rien à dessiner tant que les roues sont derrière le mur
     const c = trajet(pr);
     plateau.style.perspectiveOrigin = `${(50 + smx * 4).toFixed(2)}% ${(46 + smy * 4).toFixed(2)}%`;
 
@@ -160,7 +164,7 @@
 
     // la roue devant soi : son nom dans les thèmes, le projet qui fait face en bas
     const k = clamp(Math.round(c), 0, N - 1);
-    const pres = pr > ARRIVEE * 0.75 && Math.abs(c - k) < 0.2;
+    pres = pr > ARRIVEE * 0.75 && Math.abs(c - k) < 0.2;
     if (k !== active) { active = k; themes.forEach((t, i) => (i === k ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'))); }
     tete.style.opacity = String(clamp((pr - ARRIVEE * 0.5) / (ARRIVEE * 0.5)));
     const r = roues[k];
@@ -176,7 +180,7 @@
       face.querySelector('.face__lien').href = pj.href;
     }
     face.classList.toggle('est-vue', pres);
-    aide.classList.toggle('est-vue', pres && pr < centre(0) + TENUE * 0.3);
+    aide.classList.toggle('est-vue', pres && !aTourne); // l'indication reste jusqu'au premier tour donné
     return { pr, c, k, rot, best };
   };
 
@@ -185,7 +189,8 @@
   plateau.addEventListener('pointerdown', e => {
     if (e.button !== 0 || !section.classList.contains('scene-active')) return;
     glisse = { x: e.clientX, y: e.clientY, t: performance.now(), parti: false, id: e.pointerId };
-    roueActive().vit = 0;
+    const r = roueActive();
+    r.vit = 0; r.off += r.reste; r.reste = 0; // on rattrape la roue où elle va
   });
   plateau.addEventListener('pointermove', e => {
     if (!glisse || e.pointerId !== glisse.id) return;
@@ -193,7 +198,7 @@
     const dx = e.clientX - glisse.x, dy = e.clientY - glisse.y;
     if (!glisse.parti) {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
-      glisse.parti = true;
+      glisse.parti = true; aTourne = true;
       plateau.setPointerCapture(e.pointerId);
       plateau.classList.add('glisse');
     }
@@ -220,6 +225,50 @@
   addEventListener('pointercancel', lache);
   plateau.addEventListener('dragstart', e => e.preventDefault()); // Firefox : pas de glisser-déposer du lien
 
+  /* ---------- tourner de côté : trackpad, Maj + molette, flèches ---------- */
+  // le geste garde son axe tant qu'il dure : un glissé latéral tourne la roue, un glissé vertical fait défiler la page
+  let axe = 'y', axeT = 0, cran = 0;
+  racine.addEventListener('wheel', e => {
+    if (!ouvert || e.ctrlKey) return; // Ctrl + molette : le zoom du navigateur
+    const u = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerWidth : 1;
+    let dx = e.deltaX * u;
+    const dy = e.deltaY * u;
+    if (e.shiftKey && !dx) dx = dy; // Maj + molette, là où le système ne la change pas déjà en défilement latéral
+    const t = performance.now();
+    if (t - axeT > 160) { axe = Math.abs(dx) > Math.abs(dy) || (e.shiftKey && dx) ? 'x' : 'y'; cran = 0; }
+    axeT = t;
+    if (axe !== 'x') return;
+    e.preventDefault(); // ni défilement, ni page précédente au glissé de deux doigts
+    if (e.shiftKey) { // molette de souris : un cran, un projet
+      cran += dx;
+      if (Math.abs(cran) >= 60) { tourne(Math.sign(cran)); cran = 0; }
+      return;
+    }
+    const r = roueActive();
+    r.vit = 0;
+    r.reste -= (dx / r.R) * DEG; // la face avant suit les doigts
+    aTourne = true; calme = t; demande();
+  }, { passive: false });
+
+  // flèches : le projet voisin vient en face
+  const tourne = sens => {
+    const r = roueActive();
+    const vise = rotation(r, active, clamp((p - DEBUT) / (1 - DEBUT))) + r.reste; // là où la roue va
+    let i = 0, d = 999;
+    r.pieces.forEach((pc, j) => { const e = Math.abs(tour(pc.angle + vise)); if (e < d) { d = e; i = j; } });
+    const n = r.pieces.length;
+    const suivant = r.pieces[(i + sens + n) % n];
+    r.vit = 0;
+    r.reste -= tour(suivant.angle + vise);
+    aTourne = true; calme = performance.now(); demande();
+  };
+  addEventListener('keydown', e => {
+    if (!pres || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    e.preventDefault();
+    tourne(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
   /* ---------- boucle ---------- */
   let raf = 0, avant = 0;
   const demande = () => { if (!raf && W) raf = requestAnimationFrame(boucle); };
@@ -237,11 +286,14 @@
       if (glisse) continue;
       if (Math.abs(r.vit) > 4) { r.off += r.vit * dt; r.vit *= Math.exp(-dt * 3.2); bouge = true; }
       else r.vit = 0;
+      // molette et flèches : la roue rejoint en douceur l'angle demandé
+      if (Math.abs(r.reste) > 0.01) { const m = r.reste * (1 - Math.exp(-dt * 16)); r.off += m; r.reste -= m; bouge = true; }
+      else { r.off += r.reste; r.reste = 0; }
     }
     const etat = visible ? dessine() : null;
     if (etat && !glisse && maintenant - calme > 450 && etat.pr > ARRIVEE && Math.abs(etat.c - etat.k) < 0.02) {
       const r = roues[etat.k];
-      if (!r.vit) {
+      if (!r.vit && !r.reste) {
         const ecart = tour(r.pieces[etat.best].angle + etat.rot);
         if (Math.abs(ecart) > 0.05) { r.off -= ecart * (1 - Math.exp(-dt * 5)); bouge = true; }
       }
@@ -293,6 +345,7 @@
     const pc = r.pieces.find(x => x.li === li);
     scrollTo({ top: vers(k), behavior: 'instant' });
     progression(); p = cible;
+    r.reste = 0;
     r.off -= tour(pc.angle + rotation(r, k, centre(k)));
     r.vit = 0; calme = performance.now(); demande();
   });
@@ -304,7 +357,7 @@
     if (!section.classList.contains('scene-active')) return; // scene.js décide du mode ; sans travelling, la liste suffit
     face.hidden = false;
     aide.hidden = false;
-    aide.textContent = mqSouris.matches ? 'Glisser pour faire tourner' : 'Glisser de côté pour tourner';
+    aide.textContent = 'Glisser de côté pour tourner, cliquer pour ouvrir';
     mise();
     // arrivée par une ancre (retour d'une page projet) : on se place directement devant la bonne roue
     // le navigateur fait son propre saut vers l'ancre au chargement : on se replace après lui
